@@ -55,7 +55,7 @@ const utils={
     throw new Error('Padrão inesperado: '+pattern);
   }
 };
-const testProperties=new Map(),testCache=new Map();
+const testProperties=new Map([['PETLOVE_OPERACAO_CONTINUA','false']]),testCache=new Map(); // Exercita também a compatibilidade com a janela antiga.
 const ctx={Date:FakeDate,Utilities:utils,getSpreadsheet_:()=>ss,
   PropertiesService:{getScriptProperties:()=>({getProperty:k=>testProperties.get(k)||null,setProperty(k,v){testProperties.set(k,v);},deleteProperty:k=>testProperties.delete(k),getProperties:()=>Object.fromEntries(testProperties)})},
   CacheService:{getScriptCache:()=>({get:k=>testCache.get(k)||null,put(k,v){testCache.set(k,v);},remove:k=>testCache.delete(k)})},
@@ -95,6 +95,18 @@ assert.throws(()=>ctx.requestManualReport({protocol:'PETL137',operator:'Operador
 assert.equal(ctx.claimManualReport_().data,null);
 now='2026-10-18T09:00:00-03:00';
 assert.throws(()=>ctx.requestManualReport({protocol:'PETL137',operator:'Operador Teste'}),/07:00 às 15:00/);
+
+// Em 24/7 o pedido sobrevive à troca de data, sem liberar duplicação.
+testProperties.set('PETLOVE_OPERACAO_CONTINUA','true');
+now='2026-12-05T23:59:00-03:00';
+const overnight=ctx.requestManualReport({protocol:'PETL137',operator:'Operador Teste'});
+now='2026-12-06T00:01:00-03:00';
+assert.throws(()=>ctx.requestManualReport({protocol:'PETL137',operator:'Operador Teste'}),/Já existe solicitação/);
+const overnightClaim=ctx.claimManualReport_().data;
+assert.equal(overnightClaim.id,overnight.id);
+ctx.finishManualReport_({id:overnightClaim.id,claimToken:overnightClaim.claimToken,status:'ENVIADO'});
+now='2026-12-06T03:00:00-03:00';
+assert(ctx.requestManualReport({protocol:'PETL137',operator:'Operador Teste'}).ok);
 
 async function testMonitor(){
   let cur='2026-10-15T12:00:00-03:00';

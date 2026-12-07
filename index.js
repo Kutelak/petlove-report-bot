@@ -1,4 +1,6 @@
 const { chromium } = require('playwright');
+const { isContinuous } = require('./lib/operation');
+const { runContinuousAgenda } = require('./services/continuousAgenda');
 const config = require('./config');
 const { criarLogger, esperar, parseHHMM, cicloId, diaPermitido } = require('./lib/utils');
 const { StateStore } = require('./lib/state');
@@ -256,7 +258,7 @@ async function marcarEvidenciasAtuaisComoConsumidas() {
 
 async function main() {
   log('==============================================');
-  log(' PETLOVE REPORT BOT - PRODUÇÃO v2.0.0');
+  log(' PETLOVE REPORT BOT - PRODUÇÃO v2.1.0');
   log('==============================================');
 
   if (TESTE_API) {
@@ -340,7 +342,7 @@ async function main() {
     log(`🔀 Modo de localização: ${config.brk?.modo || 'auto'} (auto=Tracking→BRK/manual, brk=BRK/manual, manual=manual).`);
     await esperarWhatsApp(whatsappPage, config, log);
 
-    if(!TESTE_WHATSAPP&&!TESTE_MENCAO&&!TESTE_CICLO)meliTimer = agendarColetaMeli(meliPage);
+    if(!isContinuous(config)&&!TESTE_WHATSAPP&&!TESTE_MENCAO&&!TESTE_CICLO)meliTimer = agendarColetaMeli(meliPage);
 
     if (TESTE_WHATSAPP) {
       await enviarMensagem(
@@ -413,7 +415,7 @@ async function main() {
 
     // Rascunho local antes do fim do turno. Não usa o navegador nem altera
     // o checklist que será enviado às 15h; a revisão fica no painel.
-    if (!TESTE_CICLO && !FORCAR_CHECKLIST) {
+    if (!isContinuous(config) && !TESTE_CICLO && !FORCAR_CHECKLIST) {
       const agoraRascunho = new Date();
       if (diaPermitido(config, agoraRascunho)) {
         for (const [label, limit] of [['14:35', '14:45'], ['14:55', '14:59']]) {
@@ -430,7 +432,7 @@ async function main() {
 
     if (config.checklist && config.checklist.ativo !== false) {
       log(
-        `Fim de turno: o ciclo ${config.fimTurno?.ciclo || '14:50'} mantém fallback BRK/manual quando o Tracking falhar; ` +
+        `Checklist diário (o modo 24/7 continua depois): o ciclo ${config.fimTurno?.ciclo || '14:50'} mantém fallback BRK/manual quando o Tracking falhar; ` +
         `o checklist será enviado às ${config.fimTurno?.checklist || '15:00'}, inclusive durante a espera pela BRK.`
       );
     }
@@ -479,6 +481,36 @@ async function main() {
 
       log('⏳ Checklist confirmado. Mantendo o WhatsApp aberto por mais 10s antes de seguir/encerrar.');
       await esperar(10000);
+    }
+
+    if (isContinuous(config)) {
+      log('Operação contínua 24/7: sem encerramento às 15h ou aos domingos.');
+      const controller = new AbortController();
+      const shutdown = () => controller.abort();
+      let browserOpen = true;
+      context.on('close', () => { browserOpen = false; });
+      process.once('SIGINT', shutdown);
+      process.once('SIGTERM', shutdown);
+      try {
+        await runContinuousAgenda({config,state,log,signal:controller.signal,isAvailable:()=>browserOpen,
+          actions:{
+            report:async event=>{
+              const timing = event.label === (config.fimTurno?.ciclo || '14:50')
+                ? {actionAt:parseHHMM(config.checklist?.horario || '15:00',event.date),
+                   onAction:()=>enviarChecklist({context,whatsappPage,manual:false})}
+                : null;
+              await executarCicloExclusivo({trackingPage,whatsappPage,mapsPage,config,state,
+                cycleId:event.id,log,deadline:event.deadline,teste:false,timing});
+            },
+            meli:async()=>{if(!await executarMeliSeguro(meliPage,false))throw Error('Coleta MELI não concluída.');},
+            checklist:async()=>{if(!await enviarChecklist({context,whatsappPage,manual:false}))throw Error('Checklist não concluído.');},
+            handoff:async()=>generateHandoffDraft({config,log})
+          }});
+      } finally {
+        process.removeListener('SIGINT',shutdown);
+        process.removeListener('SIGTERM',shutdown);
+      }
+      return;
     }
 
     while (true) {
@@ -617,7 +649,7 @@ async function main() {
     if (shadowMonitor) await shadowMonitor.stop();
     if (shadowReview) await shadowReview.stop();
     if (manualReportMonitor) await manualReportMonitor.stop();
-    if (fiscalMonitor) await fiscalMonitor.stop({awaitGrace:true});
+    if (fiscalMonitor) await fiscalMonitor.stop({awaitGrace:!isContinuous(config)});
     await context.close();
   }
 }

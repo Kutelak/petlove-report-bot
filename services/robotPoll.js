@@ -1,4 +1,5 @@
 'use strict';
+const {isContinuous}=require('../lib/operation');
 const {randomUUID}=require('node:crypto');
 const {consultarApi,consultarAvisosFiscais,buscarPedidoManual,registrarBatimentoManual}=require('./sheets');
 const {clockParts,withinCapture}=require('./fiscalAlerts');
@@ -22,14 +23,14 @@ class RobotPollCoordinator {
     if(this.inflight)return this.inflight;
     if(!force&&this.snapshot&&Date.now()-this.lastAt<this.intervalMs)return this.snapshot;
     const now=this.now(),clock=clockParts(now),fiscal=this.state.getFiscalState();
-    const baseline=fiscal.day!==clock.day||!fiscal.cursor;
+    const baseline=(!isContinuous(this.config)&&fiscal.day!==clock.day)||!fiscal.cursor;
     const previousRequest=this.pendingRequest;
     const nextRequest={
       afterRow:baseline?1:fiscal.cursor,baseline:baseline?'1':'',
-      replayFrom:baseline&&clock.hhmmss<'07:03:00'?`${clock.day}T07:00:00-03:00`:'',limit:200,
+      replayFrom:!isContinuous(this.config)&&baseline&&clock.hhmmss<'07:03:00'?`${clock.day}T07:00:00-03:00`:'',limit:200,
       ...(fiscalArgs||{}),busy:this.isBusy()?'1':'0',
-      claim:!this.isBusy()&&!this.pendingJob&&!this.activeJob&&clock.hhmmss<'15:05:00'?'1':'0',
-      fiscal:withinCapture(now)&&this.config.fiscal?.ativo!==false?'1':'0',requestId:previousRequest?.requestId||randomUUID()
+      claim:!this.isBusy()&&!this.pendingJob&&!this.activeJob&&(isContinuous(this.config)||clock.hhmmss<'15:05:00')?'1':'0',
+      fiscal:withinCapture(now,this.config)&&this.config.fiscal?.ativo!==false?'1':'0',requestId:previousRequest?.requestId||randomUUID()
     };
     // O identificador do claim não muda em retry, mas o cursor fiscal deve
     // acompanhar os eventos já consumidos mesmo se a fila manual estiver fora.

@@ -1,3 +1,4 @@
+const {isContinuous}=require('../lib/operation');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -201,6 +202,7 @@ class ShadowMonitor {
   }
 
   _withinWindow(d) {
+    if(isContinuous(this.config))return Number.isFinite(d.getTime());
     const hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     const cfg = this.config.shadow || {};
     return diaPermitido(this.config, d) && hhmm >= (cfg.inicio || '07:00') && hhmm < (cfg.fim || '15:00');
@@ -655,7 +657,7 @@ class ShadowMonitor {
   start() {
     if (this.timer || this.config.shadow?.ativo === false) return;
     const ms = Math.max(30000, Number(this.config.shadow?.intervaloMs || 45000));
-    this.log(`🌑 Modo sombra ativo: ${this.config.shadow?.inicio || '07:00'}–${this.config.shadow?.fim || '15:00'}, somente sugestões locais; modelo ${this.config.shadow?.apiKey ? 'habilitado' : 'aguardando chave'}.`);
+    this.log(`🌑 Modo sombra ativo: ${isContinuous(this.config) ? '24/7' : (this.config.shadow?.inicio || '07:00')+'–'+(this.config.shadow?.fim || '15:00')}, somente sugestões locais; modelo ${this.config.shadow?.apiKey ? 'habilitado' : 'aguardando chave'}.`);
     this.timer = setInterval(() => { void this.tick(); }, ms);
     void this.tick();
   }

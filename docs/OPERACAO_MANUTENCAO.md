@@ -2,18 +2,21 @@
 
 ## Rotina e horários
 
-Valores do exemplo, a confirmar com a operação, no horário UTC−3:
+A versão 2.1.0 opera **24/7** com `operacao.continua: true`, no horário UTC−3:
 
-| Rotina | Horário |
+| Rotina | Funcionamento |
 | --- | --- |
-| Dias do robô | Segunda a sábado (`diasSemanaAtivos: [1,2,3,4,5,6]`). |
-| Ciclos | 07:00, 07:50, 08:50, 09:50, 10:50, 11:50, 12:50, 13:50 e 14:50. |
-| MELI | 12:00; pode recuperar a coleta ainda não realizada ao iniciar mais tarde. |
-| Fila manual/fiscal | Durante o turno; regras específicas de corte por volta de 15:00/15:05. |
-| Rascunho de passagem | Tentativas previstas às 14:35 e 14:55, se o processo estiver na janela. |
-| Último ciclo | Início 14:50, checklist 15:00, nova solicitação BRK pendente às 15:10, respostas até 15:30 e margem técnica até 15:35. |
+| Dias | Todos, inclusive domingos e feriados. |
+| Reports | Às `HH:50` em todas as 24 horas, mais 07:00. A lista `horarios` pode ser ajustada. |
+| MELI | Uma coleta diária às 12:00, com recuperação pendente do dia. |
+| Fila manual/fiscal | Consulta e processamento durante todo o dia, sem corte às 15h/15h05. |
+| Rascunho de passagem | Tarefas diárias às 14:35 e 14:55. |
+| Checklist | Diário às 15:00. Não encerra o processo nem interrompe os reports seguintes. |
+| Virada do dia | Agenda o próximo dia; mantém cursor fiscal e pendências para evitar perda/duplicação na meia-noite. |
 
-O agendamento principal usa a hora local do processo. Fiscal, programação e partes do Apps Script usam `America/Recife` explicitamente. Configurar tudo em UTC−3; mudar somente o fuso do servidor não altera constantes no código.
+A operação é contínua; a frequência dos reports continua obedecendo à lista configurada. O agendamento usa a hora local do processo; módulos Google/fiscal usam `America/Recife`. Alinhar tudo em UTC−3. Sem a opção `operacao.continua` em configurações antigas, a compatibilidade com a janela anterior permanece: migrar conforme o [guia 24/7](OPERACAO_24_7.md).
+
+Pedidos manuais continuam com reserva, confirmação e limite de 13 minutos por execução. Pedidos pendentes expiram após oito horas e podem atravessar a meia-noite. O fiscal conserva o cursor e as pendências na troca de data, processa eventos recentes de até 24 horas e não repete envios inconclusivos. Na primeira ativação, a baseline evita reenviar todo o histórico. Falhas prolongadas ainda precisam de acompanhamento do operador.
 
 No modo automático, o robô tenta Tracking e usa BRK/posição manual quando necessário. Rejeita posições sem horário ou fora dos critérios de atualidade; a regra corrente considera posição de até 20 minutos e tolerância futura de cinco minutos. Falhas de rota podem permitir envio com distância/tempo indisponíveis (`reports.permitirSemRota`). HTTP 429 no Tracking provoca espera compartilhada; não insistir com vários logins ou instâncias.
 
@@ -32,7 +35,7 @@ Executar na pasta instalada. Os comandos de produção devem usar uma única ins
 | `npm run test:mention` | Envia mensagem real com menção à BRK. |
 | `npm run test:cycle` | Executa um ciclo de teste integrado; tratar como conectado e capaz de enviar mensagens. |
 | `npm start -- --att` | Força ciclo imediato e depois segue a agenda. |
-| `npm start -- --checklist` | Força checklist imediato e segue/encerra conforme a agenda. |
+| `npm start -- --checklist` | Força checklist imediato e continua a agenda 24/7. |
 | `npm start -- --brk` | Usa BRK/manual no lugar do Tracking. |
 | `npm start -- --manual` | Usa posições manuais. |
 | `npm start -- --tracking-only` | Restringe a localização ao Tracking. |
@@ -62,13 +65,13 @@ Se `shadow.mediaEnabled` e a chave estiverem configurados, o programa pode captu
 | Apps Script | Fontes publicados, propriedades, versão de implantação, gatilhos e conta executora. |
 | Bucket R2 | Objetos de evidência vinculados aos eventos. A cópia da planilha sozinha não restaura fotos. |
 
-Fazer backup privado após o turno e antes de atualizar, preferencialmente com o robô parado. Não copiar o perfil enquanto o Chromium escreve nele. Restringir e proteger backups, testar restauração e definir retenção com a empresa. Os `.bak` locais não substituem um backup externo.
+Reservar janelas de manutenção para backup consistente e atualização, pausando o robô quando necessário. Não copiar o perfil enquanto o Chromium escreve nele. Restringir e proteger backups, testar restauração e definir retenção com a empresa. Os `.bak` locais não substituem um backup externo.
 
 O estado retém ciclos recentes conforme `persistencia.reterCiclosDias` (21 no exemplo). Isso não define a retenção de todas as sugestões, mídias, logs ou dados Google. A política R2 dos fontes usa retenção de 31 dias, aviso de 7 GiB e limite de 8 GiB, com limpeza para 7 GiB; são regras do programa, não cotas contratadas do provedor. A manutenção pode excluir evidências: revisar a política antes de ativar em outro ambiente.
 
 ## Atualização e reversão
 
-1. Reservar janela fora do turno, parar o robô e fazer backup.
+1. Reservar janela de manutenção, parar o robô e fazer backup.
 2. Registrar o commit/tag atual. Conferir se os cinco fontes Apps Script também mudaram e precisam ser publicados juntos.
 3. Obter a versão revisada com Git, conferir mudanças de configuração e executar `npm ci`. Se Playwright mudou, instalar o Chromium correspondente novamente.
 4. Executar `npm test`, validar a API e homologar mudanças conectadas no ambiente de teste.
@@ -92,7 +95,7 @@ Na reversão, voltar ao commit e à implantação compatíveis. Triggers usam o 
 | Falha de foto | Conferir metadados no evento, existência do objeto, credencial R2 e retenção. |
 | Envio `INCERTO` | Conferir o grupo e a fila antes de qualquer repetição manual. |
 | Estado corrompido | Guardar os arquivos para análise; o carregador tenta `.bak` e interrompe se não consegue recuperar. Não zerar o estado. |
-| Não iniciou no dia seguinte | Conferir tarefa/timer: o programa encerra no fim do turno. |
-| Porta 3737 não responde | Conferir processo, log e túnel. O listener é local à VM e pode parar ao fim do turno. |
+| Parou de operar | Conferir supervisor, sessão e logs; em 24/7 não há encerramento diário programado. |
+| Porta 3737 não responde | Conferir processo, log e túnel. O listener é local à VM e acompanha a vida do processo. |
 
-Monitorar início diário, encerramento, falhas, sessão desconectada, espaço em disco, backup e consumo externo. O endpoint `/api/status` da central auxilia diagnóstico enquanto o processo está ativo, mas não prova que todos os envios deram certo. Logs podem conter viagens, mensagens e URLs com token; revisar antes de compartilhar. Não há rotação geral de logs configurada neste pacote.
+Monitorar continuidade do processo, reinícios, falhas, sessão desconectada, espaço em disco, backup e consumo externo. O endpoint `/api/status` da central auxilia diagnóstico enquanto o processo está ativo, mas não prova que todos os envios deram certo. Logs podem conter viagens, mensagens e URLs com token; revisar antes de compartilhar. Não há rotação geral de logs configurada neste pacote.

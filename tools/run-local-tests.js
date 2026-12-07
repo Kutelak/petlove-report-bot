@@ -4,6 +4,7 @@ const {spawnSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),tempRoot=path.join(root,'.test-tmp');
 fs.mkdirSync(tempRoot,{recursive:true});
 const allowed=new Set([
+  'teste-operacao-continua.js',
   'teste-logica.js','teste-estabilidade.js','teste-status-fim-turno.js','teste-fallback.js',
   'teste-fiscal.js','teste-saida-report.js','teste-ajustes-197.js','teste-manual-report.js','teste-limite-evidencia.js',
   'teste-frotas-nova-placa.js','teste-transbordo-tipologia.js','teste-tracking-timeout.js',

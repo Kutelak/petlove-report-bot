@@ -2,6 +2,7 @@ const path = require('path');
 const runtimeSecrets = require('./lib/configSecrets').carregarSegredos();
 
 module.exports = {
+  operacao: { continua: true },
   webApp: {
     // Depois de implantar o Apps Script como Aplicativo da Web, cole aqui a URL /exec.
     // Exemplo: https://script.google.com/macros/s/AKfycb.../exec
@@ -40,7 +41,8 @@ module.exports = {
 
 
   fimTurno: {
-    // Regra especial do último ciclo:
+    // Janela do modo antigo por turno. No modo contínuo, ciclo/checklist
+    // definem apenas o checkpoint diário; o processo segue após as 15h.
     // 14:50 solicita posições; 15:00 envia checklist sem abandonar a espera;
     // 15:10 repete somente placas pendentes; aceita respostas enviadas até
     // 15:30 (inclusive o minuto 15:30) e mantém margem técnica até 15:35.
@@ -57,6 +59,7 @@ module.exports = {
   },
 
   horarios: [
+    '00:50', '01:50', '02:50', '03:50', '04:50', '05:50', '06:50',
     '07:00',
     '07:50',
     '08:50',
@@ -65,10 +68,10 @@ module.exports = {
     '11:50',
     '12:50',
     '13:50',
-    '14:50'
+    '14:50', '15:50', '16:50', '17:50', '18:50', '19:50', '20:50', '21:50', '22:50', '23:50'
   ],
 
-  diasSemanaAtivos: [1, 2, 3, 4, 5, 6],
+  diasSemanaAtivos: [0, 1, 2, 3, 4, 5, 6],
 
   // Recursos opcionais: sugestões e revisão humana em state/shadow.
   // Aprovar uma chegada/saída no painel pode gravar no dashboard.

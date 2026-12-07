@@ -14,7 +14,7 @@ function modoLocalizacao(config) {
 function formatarPedido(placas, { repeticao = false, teste = false } = {}) {
   const p = [...new Set(placas.map(normalizarPlaca))].sort();
   const texto = repeticao ? 'Reforçando o pedido: ainda precisamos da posição atualizada das placas abaixo:'
-    : 'Bom dia! Por favor, poderiam informar a localização atualizada das placas abaixo?';
+    : 'Olá! Por favor, poderiam informar a localização atualizada das placas abaixo?';
   return `\n\n${teste ? '⚠️ TESTE DE AUTOMAÇÃO - FAVOR DESCONSIDERAR\n' : ''}${texto}\n${p.map(x=>`• ${x}`).join('\n')}\n\nPodem responder com a placa e o link do Google Maps (ou as coordenadas). Obrigado!`;
 }
 

@@ -12,14 +12,6 @@ function Write-SchedulerLog([string]$message) {
   Add-Content -LiteralPath $schedulerLog -Value ('[' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '] ' + $message) -Encoding UTF8
 }
 
-$now = Get-Date
-if ($now.DayOfWeek -eq [DayOfWeek]::Sunday -or
-    $now.TimeOfDay -lt [TimeSpan]::Parse('07:00:00') -or
-    $now.TimeOfDay -ge [TimeSpan]::Parse('15:00:00')) {
-  Write-SchedulerLog 'Fora da janela de início (segunda a sábado, 07:00–15:00); nenhum processo iniciado.'
-  exit 0
-}
-
 if (-not (Test-Path -LiteralPath $entry) -or -not (Test-Path -LiteralPath $node)) {
   Write-SchedulerLog 'Node.js ou index.js não encontrado.'
   exit 1

@@ -1,10 +1,12 @@
  'use strict';
 const {buscarPedidoManual, confirmarPedidoManual, registrarBatimentoManual}=require('./sheets');
 const {clockParts}=require('./fiscalAlerts');
+const {isContinuous}=require('../lib/operation');
 const {diaPermitido}=require('../lib/utils');
 const {executarCiclo}=require('./cycle');
 
-function manualWindow(d) {
+function manualWindow(d, config) {
+  if(isContinuous(config))return Number.isFinite(d.getTime());
   const c=clockParts(d);
   if (!c || c.hhmmss<'07:00:00' || c.hhmmss>='15:00:00') return false;
   const date=new Date(`${c.day}T12:00:00Z`);
@@ -15,11 +17,13 @@ function manualCutoffGrace(d) {
   if (!c || c.hhmmss<'15:00:00' || c.hhmmss>='15:05:00') return false;
   return new Date(`${c.day}T12:00:00Z`).getUTCDay()!==0;
 }
-function manualCutoff(d) {
+function manualCutoff(d, config) {
+  if(isContinuous(config))return Number.isFinite(d.getTime());
   const c=clockParts(d);
   return !!c && c.hhmmss<'15:05:00';
 }
-function cutoffDate(d) {
+function cutoffDate(d, config) {
+  if(isContinuous(config))return new Date(d.getTime()+13*60*1000);
   const c=clockParts(d);
   const deadline=new Date(`${c.day}T15:05:00-03:00`);
   return new Date(Math.min(d.getTime()+13*60*1000,deadline.getTime()));
@@ -36,12 +40,12 @@ class ManualReportMonitor {
   }
   start(){
     if(this.timer || this.stopped)return;
-    this.log('⚡ Pedidos individuais ativos: segunda–sábado 07:00–15:00, consulta da fila a cada 10s.');
+    this.log(isContinuous(this.config)?'⚡ Pedidos individuais ativos 24/7, consulta da fila a cada 10s.':'⚡ Pedidos individuais ativos na janela configurada, consulta da fila a cada 10s.');
     this.timer=setInterval(()=>{void this.tick();},10000);
     void this.tick();
   }
   async tick(){
-    if(this.stopped||this.inflight||this.ticking||!diaPermitido(this.config,this.now())||(!manualWindow(this.now())&&!manualCutoffGrace(this.now())))return;
+    if(this.stopped||this.inflight||this.ticking||!diaPermitido(this.config,this.now())||(!manualWindow(this.now(),this.config)&&!manualCutoffGrace(this.now())))return;
     this.ticking=true;
     let completeTick;this.tickCompletion=new Promise(resolve=>{completeTick=resolve;});
     try {
@@ -67,13 +71,13 @@ class ManualReportMonitor {
     this.log(`⚡ Pedido manual recebido: ${protocol} (${id}).`);
     let status='FALHOU', detail='Não concluído.';
     try {
-      if(this.stopped||!manualCutoff(this.now())) {status='CANCELADO';detail=this.stopped?'Robô em encerramento; pedido não iniciado.':'Horário limite encerrado.';}
+      if(this.stopped||!manualCutoff(this.now(),this.config)) {status='CANCELADO';detail=this.stopped?'Robô em encerramento; pedido não iniciado.':'Horário limite encerrado.';}
       else {
         const idCiclo=`MANUAL_${id}`;
         const result=await this.execute({
           trackingPage:this.trackingPage, whatsappPage:this.whatsappPage,mapsPage:this.mapsPage,
           config:this.config,state:this.state,cycleId:idCiclo,log:this.log,
-          deadline:cutoffDate(this.now()),teste:false,protocolosAlvo:[protocol],avisarInicio:false
+          deadline:cutoffDate(this.now(),this.config),teste:false,protocolosAlvo:[protocol],avisarInicio:false
         });
         if(result?.enviados===1 && result.faltantes?.length===0) {
           status='ENVIADO';detail='Relatório confirmado no grupo de monitoramento.';
@@ -107,4 +111,4 @@ class ManualReportMonitor {
     await this.tickCompletion;
   }
 }
-module.exports={ManualReportMonitor,manualWindow,manualCutoff};
+module.exports={ManualReportMonitor,manualWindow,manualCutoff,cutoffDate};

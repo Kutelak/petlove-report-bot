@@ -78,7 +78,7 @@ function checklistRevision_(notas){return JSON.stringify(Object.keys(notas||{}).
 function salvarObservacoesChecklistPetLove(payload){
  payload=payload||{};
  const now=new Date(),hour=Utilities.formatDate(now,CHECKLIST_OBS_TZ_,'HH:mm:ss'),weekday=new Date(checklistDia_(now)+'T12:00:00Z').getUTCDay();
- if(weekday===0||hour<'07:00:00'||hour>='15:00:00')throw Error('Edição permitida de segunda a sábado, das 07h às 15h.');
+ if(!(typeof continuousOperation_==='function'&&continuousOperation_())&&(weekday===0||hour<'07:00:00'||hour>='15:00:00'))throw Error('Edição permitida de segunda a sábado, das 07h às 15h.');
  const day=checklistDia_(now),operator=sanitizeOperator_(payload.operator);
  if(payload.day && payload.day!==day)throw Error('O dia do checklist mudou. Atualize as observações antes de salvar.');
  if(!operator||operator==='NÃO INFORMADO')throw Error('Informe o operador.');

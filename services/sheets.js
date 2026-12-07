@@ -2,7 +2,7 @@ const http = require('http');
 const https = require('https');
 const { esperar } = require('../lib/utils');
 
-const BOT_UA = 'PetLoveReportBot/2.0.0';
+const BOT_UA = 'PetLoveReportBot/2.1.0';
 
 function ehStatusOperacionalAtivo(status) {
   const s = String(status || '')

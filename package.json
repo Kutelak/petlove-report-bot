@@ -1,6 +1,6 @@
 {
   "name": "petlove-report-bot",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Automação PetLove com Tracking, fallback BRK/manual, coleta MELI e deduplicação de evidências.",
   "main": "index.js",

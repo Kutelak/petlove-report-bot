@@ -42,7 +42,7 @@ No Linux:
 cp config.example.js config.js
 ```
 
-`config.js` é local e ignorado pelo Git. Configure nele URL `/exec`, grupos, contatos, dias, horários, perfil e recursos opcionais. Use os nomes exatos encontrados no WhatsApp. Confira também `fiscal.grupo`; os fontes possuem valores de fallback da operação original.
+`config.js` é local e ignorado pelo Git. Configure nele URL `/exec`, grupos, contatos, `operacao.continua`, horários, perfil e recursos opcionais. Em modo contínuo, todos os dias são permitidos e as janelas antigas dos monitores são ignoradas. Use os nomes exatos encontrados no WhatsApp. Confira também `fiscal.grupo`; os fontes possuem valores de fallback da operação original.
 
 ## 2. Configurar Google Sheets e Apps Script
 
@@ -78,6 +78,7 @@ No monitoramento, `requiredSourceColumns_()` exige `Protocolo`, `Serviço` (ou `
 | `PETLOVE_PROGRAM_SOURCE_ID` | Planilha de programação; definida por `configurarFrotas()`. |
 | `PETLOVE_DASHBOARD_KEY` | Chave de acesso do dashboard. O link que a contém é um acesso sensível. |
 | `PETLOVE_API_TOKEN` | Token compartilhado com o robô. |
+| `PETLOVE_OPERACAO_CONTINUA` | Usar `true` para 24/7. O padrão da versão 2.1.0 é contínuo; `false` conserva as restrições do modo anterior no servidor. |
 | `PETLOVE_PUBLIC_WEB_APP_URL` | URL `/exec` da implantação corporativa. |
 | `PETLOVE_R2_ACCOUNT_ID` | Conta R2. |
 | `PETLOVE_R2_ACCESS_KEY_ID` | Identificador da credencial R2. |
@@ -115,17 +116,17 @@ MELI usa a sessão do portal no navegador; não há variáveis de usuário/senha
 
 O perfil padrão é `navegador/perfil-petlove`. Não executar dois Chromiums sobre o mesmo perfil e não executar o serviço como root para contornar problemas de navegador.
 
-## 5. Configurar início diário
+## 5. Configurar execução permanente
 
-O `index.js` executa a agenda do dia e **encerra ao concluir o turno**; ele não espera até o próximo dia. A empresa precisa agendá-lo novamente de segunda a sábado. Iniciar alguns minutos antes de 07:00 permite validar sessões antes do primeiro ciclo.
+A configuração de exemplo 2.1.0 usa `operacao.continua: true`: o processo permanece ativo e agenda o dia seguinte sem encerrar às 15h. Os monitores operam também à noite e aos domingos. Não é necessário disparo diário para reabrir o robô.
 
-No Windows, criar tarefa diária às **06:50**, de segunda a sábado, para `node.exe index.js`, com diretório inicial igual à pasta instalada. Usar o mesmo usuário do login e opção de não iniciar nova instância se já houver uma em execução. Em modo com janela, a sessão precisa estar autenticada e utilizável, inclusive após reiniciar a VM.
+No Windows, configurar tarefa **Ao fazer logon** da conta operacional, com reinício em falha e opção de não iniciar nova instância se já houver uma. Executar `node.exe index.js` com a pasta correta como diretório inicial, ou usar `iniciar-agendado.ps1`, que agora aceita início em qualquer horário. Não configurar limite de duração de oito horas nem encerramento diário. Em modo com janela, garantir que a sessão gráfica exista após o reinício da VM; validar esse cenário com a TI.
 
-O `iniciar-agendado.ps1` original é específico do Windows: pressupõe o caminho do Node e só aceita iniciar entre 07:00 e 15:00. Se usá-lo, agendar a partir de 07:00 e revisar essas condições; ele não serve como modelo genérico de servidor.
+No Linux, usar um serviço persistente do systemd, iniciado no boot, com usuário próprio, `WorkingDirectory`, `TZ=America/Recife`, `Restart=on-failure`, intervalo de recuperação e limite de tentativas. Desabilitar o timer diário antigo para evitar inicialização concorrente. O serviço precisa do display operacional em modo com janela; execução headless deve ser homologada antes.
 
-No Linux, a TI pode usar um timer systemd com serviço de usuário ou serviço associado a um display operacional. Definir `WorkingDirectory`, usuário, variáveis, `TZ=America/Recife` e acesso ao navegador. Um exemplo de disparo é `OnCalendar=Mon..Sat *-*-* 06:50:00 America/Recife`. Configurar `Restart=on-failure`, com limite de tentativas e recuperação dentro do turno. Não usar reinício incondicional após saída normal: o programa encerra diariamente e entraria num ciclo de aberturas repetidas.
+O agendador repete MELI, checklist e rascunhos a cada data, mantendo os IDs dos ciclos no estado. Um ciclo de report usa prazo limitado em relação ao próximo horário, inclusive após a meia-noite. Se reiniciar, somente reports recentes dentro da tolerância de cinco minutos são retomados; não há disparo retroativo de todos os reports antigos. MELI e checklist pendentes do dia podem ser recuperados. Uma tarefa diária com falha recebe nova tentativa sem impedir os outros eventos de serem selecionados.
 
-Se o processo cair no turno, o supervisor deve sinalizar a falha e permitir retomada com o estado existente. Ciclos antigos não são todos reproduzidos: há tolerância normal de cinco minutos e recuperação específica do último ciclo até 15:35. Confirmar a retomada com a operação.
+Seguir o [guia de migração 24/7](OPERACAO_24_7.md) para adaptar configurações existentes e publicar o lado Google. Manter uma única instância e monitorar falhas de sessão, disco e consumo dos serviços externos.
 
 ## 6. Acesso à central de decisões e liberação
 

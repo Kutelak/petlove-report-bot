@@ -1,6 +1,6 @@
 # Guia de transferência para a empresa
 
-Referência: 07/12/2026, pacote 2.0.0. Este documento explica como entregar o sistema e encerrar a dependência do computador e das contas pessoais do autor.
+Referência: 07/12/2026, pacote 2.1.0. Este documento explica como entregar o sistema e encerrar a dependência do computador e das contas pessoais do autor.
 
 ## O que você, autor, vai fazer
 
@@ -9,7 +9,7 @@ Referência: 07/12/2026, pacote 2.0.0. Este documento explica como entregar o si
 3. Preparar o pacote com `node tools/preparar-entrega.js`, revisar os arquivos e seguir o [guia de publicação](PUBLICACAO_GITHUB.md). Publicar apenas o conteúdo da pasta gerada.
 4. Passar à TI o link e a versão/commit da entrega. Senhas, sessões, URLs com chave e dados de produção seguem por um canal privado aprovado pela empresa.
 5. Acompanhar a instalação na VM e a configuração das contas corporativas. A TI usa o [guia de implantação](IMPLANTACAO_NUVEM.md).
-6. Homologar em planilhas e grupos de teste. Depois combinar a data da troca e acompanhar o primeiro turno no servidor.
+6. Homologar em planilhas e grupos de teste. Depois combinar a data da troca e acompanhar a operação no servidor, incluindo noite e virada de data.
 7. Com o servidor validado, desativar o início automático no computador antigo e confirmar que ele não voltou a iniciar. Registrar os responsáveis por suporte e acessos.
 
 ## O que precisa ser entregue
@@ -41,7 +41,7 @@ Clonar o GitHub entrega os fontes. **Não entrega** o conteúdo das planilhas, a
 
 ### Corte de produção
 
-1. Escolher uma janela fora do turno e registrar o último ciclo concluído.
+1. Escolher uma janela de manutenção e registrar o último ciclo concluído.
 2. Parar o robô antigo e desabilitar seu agendamento. Confirmar a saída do processo antes da cópia final.
 3. Fazer a cópia final privada de `state/`, incluindo `reports.json`, `.bak` e demais arquivos de deduplicação/revisão. Manter uma cópia intacta para recuperação.
 4. Revisar e fornecer as configurações/segredos no servidor. Não sobrescrever as novas sessões com o perfil antigo sem necessidade.
@@ -58,8 +58,8 @@ Parar e desagendar o servidor antes de reativar o computador antigo. Conferir me
 
 | Conferência | Evidência esperada |
 | --- | --- |
-| Independência | VM reinicia e executa a rotina sem o computador do autor ligado. |
-| Horários | Relógio UTC−3, início diário e último ciclo/checklist observados. |
+| Independência | VM reinicia e mantém o serviço 24/7 sem o computador do autor ligado. |
+| Horários | Relógio UTC−3, operação à noite/domingo, continuidade após 15h/meia-noite e tarefas diárias observadas. |
 | Integração | `test:api` obtém viagens corretas e o dashboard usa as planilhas corporativas. |
 | Reports | Um ciclo controlado usa a posição esperada e envia somente ao destino de teste. |
 | Alternativas | Falha de Tracking permite BRK/posição manual conforme a configuração. |

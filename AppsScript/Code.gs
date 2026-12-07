@@ -47,16 +47,23 @@ const MANUAL_REPORT_SHEET = 'SOLICITACOES_REPORT';
 const MANUAL_REPORT_HEADERS = ['ID','SOLICITADO_EM','PROTOCOLO','PLACA','OPERADOR','STATUS','INICIADO_EM','ENCERRADO_EM','DETALHE','CLAIM_TOKEN'];
 const MANUAL_REPORT_TZ = 'America/Recife';
 
+// Padrão corporativo 24/7; a propriedade false conserva a janela anterior.
+function continuousOperation_() {
+  return PropertiesService.getScriptProperties().getProperty('PETLOVE_OPERACAO_CONTINUA') !== 'false';
+}
+
 function manualReportClock_(d) {
   const value = Utilities.formatDate(d, MANUAL_REPORT_TZ, 'yyyy-MM-dd HH:mm:ss');
   const [day, hour] = value.split(' ');
   return {day, hour, weekday: new Date(day + 'T12:00:00Z').getUTCDay()};
 }
 function manualReportInWindow_(d) {
+  if(continuousOperation_())return d instanceof Date && !isNaN(d);
   const clock = manualReportClock_(d);
   return clock.weekday !== 0 && clock.hour >= '07:00:00' && clock.hour < '15:00:00';
 }
 function manualReportBeforeCutoff_(d) {
+  if(continuousOperation_())return d instanceof Date && !isNaN(d);
   const clock = manualReportClock_(d);
   return clock.weekday !== 0 && clock.hour < '15:05:00';
 }
@@ -210,7 +217,7 @@ function requestManualReport(payload) {
     const today=manualReportClock_(now).day;
     for (const r of manualReportRows_(sh,300).reverse()) {
       const v=r.vals;
-      if (v[2]!==protocol || !(v[1] instanceof Date) || manualReportClock_(v[1]).day!==today) continue;
+      if (v[2]!==protocol || !(v[1] instanceof Date) || (!continuousOperation_()&&manualReportClock_(v[1]).day!==today)) continue;
       const status=String(v[5]);
       if (['PENDENTE','PROCESSANDO'].includes(status)) {
         const timeoutMs=status==='PENDENTE'?8*60*60000:30*60000;
@@ -250,7 +257,7 @@ function claimManualReport_(requestId) {
     for (const r of all) {
       const v=r.vals;
       if (v[5]!=='PENDENTE') continue;
-      if (!(v[1] instanceof Date) || !manualReportInWindow_(v[1]) || manualReportClock_(v[1]).day!==today || now-v[1]>8*60*60000) {
+      if (!(v[1] instanceof Date) || !manualReportInWindow_(v[1]) || (!continuousOperation_()&&manualReportClock_(v[1]).day!==today) || now-v[1]>8*60*60000) {
         sh.getRange(r.row,6,1,4).setValues([['EXPIRADO','',now,'Prazo para iniciar o pedido encerrado.']]);
         continue;
       }

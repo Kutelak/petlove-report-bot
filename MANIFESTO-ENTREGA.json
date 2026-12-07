@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-07T15:02:13.770Z",
+  "generatedAt": "2026-12-07T15:17:53.281Z",
+  "version": "2.1.0",
   "reviewRequired": false,
-  "note": "Revisar dados pessoais, exemplos e autorização antes de publicação pública. Segredos e dados de produção não são parte da entrega Git.",
+  "validation": "28/28 arquivos de teste locais, incluindo operação contínua, domingo, meia-noite e fila idempotente. Homologação externa não realizada.",
   "files": [
     {
       "file": ".gitignore",
@@ -9,15 +10,15 @@
     },
     {
       "file": "AppsScript/ChecklistObservacoes.gs",
-      "sha256": "51d690995c9393f6c3c51056eb1651bae66624855e02ec4d04eacdff25419828"
+      "sha256": "f74fb525481e06e2ad99eb53d989ea996ff89c43f538484023ee1045d671cfd8"
     },
     {
       "file": "AppsScript/Code.gs",
-      "sha256": "02640011708a291f5ffa27f45598b1225fc762d44db35d61d6da96b3697b481d"
+      "sha256": "72e241b53dcd8f34b2148d16c2048a7062b7420a5c1afe3f05bba33111d2c829"
     },
     {
       "file": "AppsScript/Index.html",
-      "sha256": "2779c6e8c4138489eeab1cdc1aea18c3b4b69197cb44f55d529a80ee6a82a6c5"
+      "sha256": "a4202fac15e1a852972d2143d2aa8647b49152f8743e9e3c257841a88f4104b3"
     },
     {
       "file": "AppsScript/Meli.html",
@@ -33,11 +34,11 @@
     },
     {
       "file": "README.md",
-      "sha256": "7939ac28a7dfec70d1735f320d0d12b976ef527d4bbdbb67c299a344027a356b"
+      "sha256": "bf54cabcc0b1a688efabda748c035bc1fffbcb0fc8485e274378f8133df2c208"
     },
     {
       "file": "config.example.js",
-      "sha256": "914f9ebe20fb0d96efa548f132059703dbc134596dd3752870347e494fc8b898"
+      "sha256": "a9f343dfcecfb43a5e87694d91bcacc270b960cb6254b475c9258be3c5425bad"
     },
     {
       "file": "config.local.example.json",
@@ -45,15 +46,19 @@
     },
     {
       "file": "docs/ENTREGA_EMPRESA.md",
-      "sha256": "92cecc999fdc237274bda35ae00bb69e7622abf04bac0f9df5f0f5b8e342ec64"
+      "sha256": "f4e2b1e4bc3aaf0ec87bcefd57ac036d19aa40120b24ae873ba12c6491eea143"
     },
     {
       "file": "docs/IMPLANTACAO_NUVEM.md",
-      "sha256": "ec34c1400ae7aab84397e666183fe189da00745f4f7dbef8ba672a34880ce440"
+      "sha256": "ad4f9c7b30ecaf23980f713b5a4457f06fbba6edaca302c88c6d650d454464f3"
+    },
+    {
+      "file": "docs/OPERACAO_24_7.md",
+      "sha256": "e612b6bf61a180e94b47ae04ce471c5a90ba9c21160e4bd5c157d9071d6a3e5b"
     },
     {
       "file": "docs/OPERACAO_MANUTENCAO.md",
-      "sha256": "a7cc82ac5117a1ebe88d7fc96c7481679f0de466e7107301a5613f652736c40d"
+      "sha256": "34a333c6eec618d06494bc36e0601dd4b161ed97c28788b5fc273fa20ebf891e"
     },
     {
       "file": "docs/PUBLICACAO_GITHUB.md",
@@ -61,11 +66,11 @@
     },
     {
       "file": "index.js",
-      "sha256": "d43129b6f4ea6a193dd2d8a23353071833910ebff11c903ad98bb0476287c555"
+      "sha256": "0307b2f67294f5f6c7dc6c43cde875c7050031360d9ff3f90cd0a34d6754f107"
     },
     {
       "file": "iniciar-agendado.ps1",
-      "sha256": "0624ba3a21d656eca09779a76b2b865ea387803fa7e1a6262247567cbc811d9d"
+      "sha256": "8a6ce143e4a4096f0a79f426b94602eba2e7d22b075435a68257ffdf94370f86"
     },
     {
       "file": "lib/configSecrets.js",
@@ -76,20 +81,24 @@
       "sha256": "72055e27e2d79a9180a6f2c48d7730ee93a6d87d102124e0547df861b4ec7b68"
     },
     {
+      "file": "lib/operation.js",
+      "sha256": "2d1d47246bccb7fffb7a23728271fbb206b86bc6575b0f0e96de55b46da6ac9f"
+    },
+    {
       "file": "lib/state.js",
-      "sha256": "7c77b1b6e424a76bfcdf7ff66ca2b52e031191cd1f3847515006d241a2284450"
+      "sha256": "85de0bcc8bd1edb289e6931e67180ee6571bec2f45042230c002458bd836b9cd"
     },
     {
       "file": "lib/utils.js",
-      "sha256": "84076b0cd5456dee0ef69f970cadabd2d51be9d8e6d8714f6992836be52956ba"
+      "sha256": "4fc2ca9b49337c7f486ffc420c62d99cb77e778ecfdaa284b67f1ae8e2ec7747"
     },
     {
       "file": "package-lock.json",
-      "sha256": "b50d05590794c4bac444cf1ee6d294fd89d572f9e6efcdab7f35342cc0645347"
+      "sha256": "146415ef5d4e26c80bba89ae8b181ce5654677c76178ccda7621b8589a9dd871"
     },
     {
       "file": "package.json",
-      "sha256": "e7c690e9894b6a605894c2ac7d20959800ffb9473143de3f2a57e947c7dfec13"
+      "sha256": "e5c1b293b33cbd4e0abf5d1ea41b53212659db31d056d4cdab0b1815d7ff8999"
     },
     {
       "file": "parsers/brkParser.js",
@@ -97,11 +106,15 @@
     },
     {
       "file": "services/brkFallback.js",
-      "sha256": "3d04ea89305229f140c9eb6d2ab8ff6cd9c350aa379dd75924579e64b3bf5e86"
+      "sha256": "b9f0870fa1cf32c834faef0cd31518efa6ef0678b3e3795443d9e20477dfc3bc"
     },
     {
       "file": "services/checklist.js",
       "sha256": "610f12237431bbd06de900a55578a3a264f87b07b6783b57e82fbd949d8feffe"
+    },
+    {
+      "file": "services/continuousAgenda.js",
+      "sha256": "abc260e290e5de45e4c0809175e2402dbad096df139446a88b8116fbf352fafc"
     },
     {
       "file": "services/cycle.js",
@@ -113,7 +126,7 @@
     },
     {
       "file": "services/fiscalAlerts.js",
-      "sha256": "3b0a7ae3660d1a70bf9d9063be71fbda759ade6b5c273d2ef751d4dfbce48b52"
+      "sha256": "dc5bc0ca7b14bed8a19895509b346fc30e0b44adef606a9957d147d3e38e267c"
     },
     {
       "file": "services/handoffDraft.js",
@@ -125,7 +138,7 @@
     },
     {
       "file": "services/manualReportMonitor.js",
-      "sha256": "63bab20380b60a2a83b6584d9084ce73b120abd4396790c76d0e77fdabd25702"
+      "sha256": "bab5945aee5a33dbd0d27ac52749e5f4979cafba92bad71b991329cb55c8df01"
     },
     {
       "file": "services/maps.js",
@@ -145,7 +158,7 @@
     },
     {
       "file": "services/robotPoll.js",
-      "sha256": "3c2eebbff2a70f4fb2192e61400cae90e6c153efa9b1c8c80bef383e6fc76f16"
+      "sha256": "109df6578d8a1110610f6d8975e3520f8e739b356ae210486fcf7fe6d3017ebb"
     },
     {
       "file": "services/shadowMedia.js",
@@ -153,7 +166,7 @@
     },
     {
       "file": "services/shadowMonitor.js",
-      "sha256": "59b75114f859e88fdf8525fb0757efe1b951d4d0981c8c2041ee0d710546dddb"
+      "sha256": "e702adb07527bd1c84347b4a5ff80da68c3a97029879e6dd9b79ced4b776da0b"
     },
     {
       "file": "services/shadowReview.js",
@@ -161,7 +174,7 @@
     },
     {
       "file": "services/sheets.js",
-      "sha256": "5c8e0c7d51a3bb3fa11d6998e0dd3421a398cc8ab0bb69dcfb0876c4f5e5b29a"
+      "sha256": "543dffa30df8a9a997e3166104f30eb09f8858864b353807fe1ec0087a00539f"
     },
     {
       "file": "services/tracking.js",
@@ -245,7 +258,11 @@
     },
     {
       "file": "tests/teste-manual-report.js",
-      "sha256": "4dfb6c1aeaf005eed4f1c9da0b8f268940e8d568cd4cccd36282f0988dae5ea0"
+      "sha256": "4b3bc852434b78eff77810535cc152fa1a3604a0d29d35a7fb55594dcc275871"
+    },
+    {
+      "file": "tests/teste-operacao-continua.js",
+      "sha256": "a6cf211e981d938287e8a56ddf05f9c7af6264debb08ed4ec457bbe05cd8d9ee"
     },
     {
       "file": "tests/teste-programacao-lacunas.js",
@@ -345,9 +362,7 @@
     },
     {
       "file": "tools/run-local-tests.js",
-      "sha256": "a0d823e1bc78cd4d647cfa4c44d1e448f7144625920d85c667c7f7736fd8af0f"
+      "sha256": "a480d1596755f139af38583aa228a782801b997d856adbaea299f2362b995276"
     }
-  ],
-  "reviewedAt": "2026-12-07T15:04:10.639Z",
-  "reviewScope": "Verificações de credenciais locais/padrões, exclusão de arquivos de execução, substituição de nomes/placas conhecidos e 27/27 testes locais. Não substitui homologação em nuvem."
+  ]
 }

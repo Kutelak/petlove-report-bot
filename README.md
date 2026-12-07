@@ -2,7 +2,7 @@
 
 Automação do acompanhamento de viagens: consulta viagens e posições, prepara reports, envia mensagens pelo WhatsApp Web e auxilia a operação em um painel ligado ao Google Sheets.
 
-Versão do pacote: **2.0.0**. Documentação de entrega revisada em **07/12/2026**, a partir dos fontes desta pasta. A versão implantada no Google deve ser conferida separadamente.
+Versão do pacote: **2.1.0**. Documentação de entrega revisada em **07/12/2026**, a partir dos fontes desta pasta. A versão implantada no Google deve ser conferida separadamente.
 
 Repositório de entrega: [Kutelak/petlove-report-bot](https://github.com/Kutelak/petlove-report-bot). Os exemplos exportados usam placas e nomes substituídos; configure os dados reais somente no ambiente privado da empresa.
 
@@ -37,14 +37,17 @@ flowchart LR
     C --> B
 ```
 
-**A empresa pode executar o robô no servidor em nuvem**, sem depender do computador do autor. Ele precisa de uma máquina virtual com navegador, sessões autenticadas, disco persistente e agendamento diário. O dashboard e suas planilhas continuam no Google; o código Apps Script não é um servidor Node que possa ser iniciado com `npm start`.
+**A empresa pode executar o robô no servidor em nuvem**, sem depender do computador do autor. Ele precisa de uma máquina virtual com navegador, sessões autenticadas, disco persistente e supervisão contínua do processo. O dashboard e suas planilhas continuam no Google; o código Apps Script não é um servidor Node que possa ser iniciado com `npm start`.
 
 ## Documentação para a entrega
 
 1. [Guia de transferência para a empresa](docs/ENTREGA_EMPRESA.md): roteiro do autor, responsabilidades, migração e aceite.
 2. [Instalação e configuração em nuvem](docs/IMPLANTACAO_NUVEM.md): requisitos, Google Apps Script, variáveis, navegador e agendamento.
 3. [Operação e manutenção](docs/OPERACAO_MANUTENCAO.md): horários, comandos, backup, atualização e diagnóstico.
-4. [Publicação no GitHub](docs/PUBLICACAO_GITHUB.md): pacote de entrega, arquivos excluídos e publicação.
+4. [Migração para operação 24/7](docs/OPERACAO_24_7.md): configuração existente, publicação Google e serviço permanente.
+5. [Publicação no GitHub](docs/PUBLICACAO_GITHUB.md): pacote de entrega, arquivos excluídos e publicação.
+
+O modo padrão do exemplo é **24/7, inclusive domingos**: reports às `HH:50` de todas as horas, mais 07:00, sem encerrar às 15h ou à meia-noite. Checklist das 15h, MELI das 12h e rascunhos continuam sendo tarefas diárias. Em instalações existentes, ativar `operacao.continua` e expandir os horários conforme o [guia de migração](docs/OPERACAO_24_7.md).
 
 ## Instalação resumida
 
@@ -68,7 +71,7 @@ npm run test:api
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| `index.js` | Inicialização, agenda diária e coordenação dos monitores. |
+| `index.js` | Inicialização, agenda contínua e coordenação dos monitores. |
 | `services/` | WhatsApp, Tracking, Maps, MELI, reports, fiscal, evidências e central de decisões. |
 | `lib/` e `parsers/` | Estado persistente, segredos, coordenadas e interpretação de respostas. |
 | `AppsScript/` | Os cinco fontes do dashboard e do servidor Google. |

@@ -1,6 +1,7 @@
 'use strict';
-// Monitor de ocorrências do dashboard: janela de CAPTURA 07:00-15:00,
-// envio até 15:05 das ocorrências já captadas. Sem varredura retroativa no dia seguinte.
+const {isContinuous}=require('../lib/operation');
+// Captura e entrega contínuas quando operacao.continua está ativa.
+// O modo anterior por turno permanece disponível para compatibilidade.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -28,21 +29,25 @@ function clockParts(value, timezone = TIMEZONE) {
   const day = `${obj.year}-${obj.month}-${obj.day}`;
   return { day, hhmmss: `${obj.hour}:${obj.minute}:${obj.second}` };
 }
-function withinCapture(date) {
+function withinCapture(date, config) {
+  if(isContinuous(config))return !!clockParts(date);
   const local = clockParts(date);
   return !!local && local.hhmmss >= '07:00:00' && local.hhmmss < '15:00:00';
 }
-function beforeDeliveryCutoff(date) {
+function beforeDeliveryCutoff(date, config) {
+  if(isContinuous(config))return !!clockParts(date);
   const local = clockParts(date);
   return !!local && local.hhmmss < '15:05:00';
 }
-function eligibleEvent(ev, now) {
+function eligibleEvent(ev, now, config) {
   const date = new Date(ev?.recordedAt || NaN);
   const at = clockParts(date);
   const current = clockParts(now);
   return !!ev?.id && Number.isInteger(Number(ev.row)) && Number(ev.row) >= 2 &&
     ['POSTO_FISCAL','CHEGADA_DESTINO','FINALIZAR'].includes(ev.eventType) &&
-    !!at && !!current && at.day === current.day && withinCapture(date);
+    !!at && !!current && (isContinuous(config)
+      ? date.getTime() <= now.getTime()+60000 && now.getTime()-date.getTime() <= 24*3600000
+      : at.day === current.day && withinCapture(date));
 }
 function formatDateTime(iso) {
   const c = clockParts(iso);
@@ -107,27 +112,27 @@ class FiscalAlertMonitor {
 
   start() {
     if (this.timer || this.stopped || this.config?.fiscal?.ativo === false) return;
-    this.log(`📢 Avisos fiscais ativos: grupo "${this.group}", captura 07:00–15:00, envio até 15:05.`);
+    this.log(`📢 Avisos fiscais ativos no grupo "${this.group}": ${isContinuous(this.config)?'24/7':'captura 07:00–15:00, envio até 15:05'}.`);
     this.timer = setInterval(() => { void this.tick(); }, this.pollMs);
     void this.tick();
   }
 
   async tick() {
     if (this.polling || this.stopped || !diaPermitido(this.config,this.now())) return;
-    if(!withinCapture(this.now())){
-      if(beforeDeliveryCutoff(this.now())&&clockParts(this.now()).hhmmss>='15:00:00')await this.deliverPending();
+    if(!withinCapture(this.now(),this.config)){
+      if(beforeDeliveryCutoff(this.now(),this.config)&&clockParts(this.now()).hhmmss>='15:00:00')await this.deliverPending();
       return;
     }
     this.polling = true;
     this.pollPromise = (async () => {
       try {
         const day = clockParts(this.now()).day;
-        this.state.resetFiscalDay(day);
+        this.state.resetFiscalDay(day,{preserve:isContinuous(this.config)});
         const fiscal = this.state.getFiscalState();
         if (!fiscal.cursor) {
           // Na primeira ativação do módulo, não reenviar histórico já existente.
           const shiftStart = `${day}T07:00:00-03:00`;
-          const nearOpen = clockParts(this.now()).hhmmss < '07:03:00';
+          const nearOpen = !isContinuous(this.config) && clockParts(this.now()).hhmmss < '07:03:00';
           const snapshot = await this.apiList(this.config,{
             baseline:true, ...(nearOpen ? {replayFrom:shiftStart} : {})
           },this.log);
@@ -142,7 +147,7 @@ class FiscalAlertMonitor {
             if (!Number.isInteger(Number(res.cursor)) || Number(res.cursor) < previous)
               throw new Error('Cursor fiscal inválido, preservado para reconsulta.');
             for (const ev of Array.isArray(res.data) ? res.data : []) {
-              if (!eligibleEvent(ev,this.now())) continue;
+              if (!eligibleEvent(ev,this.now(),this.config)) continue;
               if (!this.state.getFiscalState().alerts[ev.id]) {
                 this.state.upsertFiscalAlert({
                   ...ev, status:'pending', detectedAt:this.now().toISOString()
@@ -152,7 +157,7 @@ class FiscalAlertMonitor {
             }
             this.state.saveFiscalCursor(Number(res.cursor));
             more = res.hasMore === true && Number(res.cursor) > previous;
-          } while (more && ++loops < 20 && withinCapture(this.now()) && !this.stopped);
+          } while (more && ++loops < 20 && withinCapture(this.now(),this.config) && !this.stopped);
         }
         void this.deliverPending();
       } catch (e) {
@@ -163,7 +168,7 @@ class FiscalAlertMonitor {
   }
 
   async deliverPending() {
-    if (this.delivering || this.stopped || !diaPermitido(this.config,this.now()) || !beforeDeliveryCutoff(this.now())) return;
+    if (this.delivering || this.stopped || !diaPermitido(this.config,this.now()) || !beforeDeliveryCutoff(this.now(),this.config)) return;
     this.delivering = true;
     this.deliveryPromise = (async () => {
       try {
@@ -171,7 +176,10 @@ class FiscalAlertMonitor {
           .filter(x => x.status === 'pending')
           .sort((a,b) => a.row - b.row);
         for (const ev of items) {
-          if (this.stopped || !beforeDeliveryCutoff(this.now())) break;
+          if (this.stopped || !beforeDeliveryCutoff(this.now(),this.config)) break;
+          if(isContinuous(this.config)&&this.now().getTime()-Date.parse(ev.recordedAt||'')>24*3600000){
+            this.state.upsertFiscalAlert({id:ev.id,status:'expired'});continue;
+          }
           await this.deliverOne(ev);
         }
       } finally { this.delivering = false; }
@@ -205,7 +213,7 @@ class FiscalAlertMonitor {
         mencao:ev.eventType==='POSTO_FISCAL'
           ? String(this.config?.fiscal?.contatoMencao || 'Contato Fiscal Exemplo').trim() : '',
         caminhoArquivo:filePath,
-        podeEnviar:() => !this.stopped && beforeDeliveryCutoff(this.now()),
+        podeEnviar:() => !this.stopped && beforeDeliveryCutoff(this.now(),this.config),
         // Reserva DURÁVEL imediatamente ANTES da primeira ação de envio.
         antesDoEnvio:() => this.state.upsertFiscalAlert({
           id:ev.id,status:'attempted',attemptedAt:this.now().toISOString()
@@ -256,9 +264,9 @@ class FiscalAlertMonitor {
 
   async stop({ awaitGrace = false } = {}) {
     if (this.stopped) return;
-    if (awaitGrace && this.timer) {
+    if (awaitGrace && this.timer && !isContinuous(this.config)) {
       const day = clockParts(this.now())?.day;
-      while (day && clockParts(this.now())?.day === day && beforeDeliveryCutoff(this.now())) {
+      while (day && clockParts(this.now())?.day === day && beforeDeliveryCutoff(this.now(),this.config)) {
         const parts = clockParts(this.now());
         // Se encerrarmos antes das 15:00, mantemos a captura até 15:00;
         // a partir daí apenas finalizamos envios que já estavam pendentes.
@@ -269,7 +277,7 @@ class FiscalAlertMonitor {
     this.stopped = true;
     if (this.timer) clearInterval(this.timer);
     await Promise.allSettled([this.pollPromise,this.deliveryPromise]);
-    this.log('📢 Fiscal: monitor encerrado; nada será captado fora da janela.');
+    this.log('📢 Fiscal: monitor encerrado.');
   }
 }
 

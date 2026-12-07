@@ -568,7 +568,7 @@
 
 <div id="checklistNotesOverlay" class="overlay">
   <div class="modal wideModal"><div class="modalHead"><h3>📝 Passagem de turno · observações</h3><button class="x" onclick="closeModal('checklistNotesOverlay')">×</button></div>
-    <div class="modalBody"><p class="muted">Escreva observações para o checklist das 15h. O robô buscará o status atual de cada viagem no momento do envio. Disponível das 7h às 15h, de segunda a sábado.</p>
+    <div class="modalBody"><p class="muted">Escreva observações para o checklist das 15h. O robô buscará o status atual de cada viagem no momento do envio. Edição disponível 24 horas, todos os dias.</p>
       <div class="field"><label>Observações gerais</label><textarea id="checklistGeneralNote" rows="4" maxlength="1600" placeholder="Recados para quem assumir o próximo turno..."></textarea></div>
       <div id="checklistTripNotes" class="grid2"></div><p id="checklistNotesMeta" class="muted"></p></div>
     <div class="modalFoot"><button class="btn" onclick="closeModal('checklistNotesOverlay')">Fechar</button><button id="saveChecklistNotesBtn" class="btn primary" onclick="saveChecklistNotes()">Salvar observações</button></div>
@@ -1114,11 +1114,7 @@
   }
 
 
-  function manualReportWindowOpen() {
-    const parts={};
-    new Intl.DateTimeFormat('en-GB',{timeZone:'America/Recife',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(p=>{if(p.type!=='literal')parts[p.type]=p.value});
-    return parts.weekday!=='Sun' && `${parts.hour}:${parts.minute}`>='07:00' && `${parts.hour}:${parts.minute}`<'15:00';
-  }
+  function manualReportWindowOpen() { return true; } // Atendimento 24/7; validação final no servidor.
   let manualReportTimer=null;
   async function refreshManualReportStatuses() {
     if(document.visibilityState==='hidden')return;
@@ -1148,7 +1144,7 @@
     const disabled=pending||!allowed;
     let label=pending?(item.status==='PENDENTE'?'⏳ Na fila':'⏳ Enviando'): '↻ Atualizar agora';
     if(pending&&item.status==='PENDENTE'&&operationData.manualRobot?.mode==='EM_CICLO')label='⏳ Aguardando ciclo';
-    let hint=!allowed?'Disponível de segunda a sábado, das 7h às 15h; indisponível durante transbordo':
+    let hint=!allowed?'Atendimento 24/7; indisponível durante transbordo':
       item?`Último pedido: ${item.status} · ${item.requestedAt||''} ${item.detail||''}`:'Enviar relatório desta viagem agora';
     if(pending&&!operationData.manualRobot?.online) hint+=' · Robô local sem confirmação recente de conexão (verifique npm start).';
     return `<button class="btn small" title="${esc(hint)}" ${disabled?'disabled':''} onclick="requestManualReportNow('${esc(t.protocol)}',this)">${label}</button>`+
@@ -1158,7 +1154,7 @@
     const operator=requireOperator(); if (!operator)return;
     const trip=(operationData.active||[]).find(t=>t.protocol===protocol);
     if (!trip)return toast('Esta viagem não está mais ativa. Atualize a página.',false);
-    if (!manualReportWindowOpen())return toast('Pedidos disponíveis de segunda a sábado, das 07h às 15h.',false);
+    if (!manualReportWindowOpen())return toast('O pedido não está disponível neste momento.',false);
     if (!confirm(`Enviar AGORA um novo relatório de ${protocol} (${trip.plate||'sem placa'}) ao grupo Monitoramento Line Haul Losung X Petlove?\n\nEste pedido é independente dos ciclos automáticos.`))return;
     setButtonBusy(btn,true);
     try {

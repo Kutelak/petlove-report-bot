@@ -1,0 +1,9 @@
+node_modules/
+config.js
+config.local.json
+state/
+logs/
+navegador/
+backups/
+.env
+.env.*

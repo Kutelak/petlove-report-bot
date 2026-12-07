@@ -1,9 +1,22 @@
 node_modules/
 config.js
-config.local.json
-state/
-logs/
-navegador/
-backups/
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+artifacts/
+.test-debug/
+comprovante-*.png
+*.zip
+tools/oracle-capacity/task-errors.log
+navegador/
+state/
+logs/
+backups/
+config.local.json
+chave da API.txt
+config.js.backup*
+.review-temp*/
+.test-tmp*/
+entrega-*/

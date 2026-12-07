@@ -1,0 +1,353 @@
+{
+  "generatedAt": "2026-12-07T15:02:13.770Z",
+  "reviewRequired": false,
+  "note": "Revisar dados pessoais, exemplos e autorização antes de publicação pública. Segredos e dados de produção não são parte da entrega Git.",
+  "files": [
+    {
+      "file": ".gitignore",
+      "sha256": "2b086828c7e562041fe676c7fa71feafc05ec145175d708a52071a000dbcbd6b"
+    },
+    {
+      "file": "AppsScript/ChecklistObservacoes.gs",
+      "sha256": "51d690995c9393f6c3c51056eb1651bae66624855e02ec4d04eacdff25419828"
+    },
+    {
+      "file": "AppsScript/Code.gs",
+      "sha256": "02640011708a291f5ffa27f45598b1225fc762d44db35d61d6da96b3697b481d"
+    },
+    {
+      "file": "AppsScript/Index.html",
+      "sha256": "2779c6e8c4138489eeab1cdc1aea18c3b4b69197cb44f55d529a80ee6a82a6c5"
+    },
+    {
+      "file": "AppsScript/Meli.html",
+      "sha256": "866bb178cfe939f737afc508225ee3a875a7871fb53fcd742efb85ce4db0deb9"
+    },
+    {
+      "file": "AppsScript/ProgramacaoSemanal.gs",
+      "sha256": "222241c79edae3527823acdc2c4f13e8d1c91a877faa695d8c75366de895e094"
+    },
+    {
+      "file": "INFORMAR_POSICAO.cmd",
+      "sha256": "c3abe60b69d155092c309798ac3af3ab72eb08ba8771df2a07ac3781928d9069"
+    },
+    {
+      "file": "README.md",
+      "sha256": "7939ac28a7dfec70d1735f320d0d12b976ef527d4bbdbb67c299a344027a356b"
+    },
+    {
+      "file": "config.example.js",
+      "sha256": "914f9ebe20fb0d96efa548f132059703dbc134596dd3752870347e494fc8b898"
+    },
+    {
+      "file": "config.local.example.json",
+      "sha256": "2498e4dec2ec7c33af668468dd10bedb4a2bf2386b6748f4e5349c4bc9a4b2dd"
+    },
+    {
+      "file": "docs/ENTREGA_EMPRESA.md",
+      "sha256": "92cecc999fdc237274bda35ae00bb69e7622abf04bac0f9df5f0f5b8e342ec64"
+    },
+    {
+      "file": "docs/IMPLANTACAO_NUVEM.md",
+      "sha256": "ec34c1400ae7aab84397e666183fe189da00745f4f7dbef8ba672a34880ce440"
+    },
+    {
+      "file": "docs/OPERACAO_MANUTENCAO.md",
+      "sha256": "a7cc82ac5117a1ebe88d7fc96c7481679f0de466e7107301a5613f652736c40d"
+    },
+    {
+      "file": "docs/PUBLICACAO_GITHUB.md",
+      "sha256": "e39364d5250b6b3462e65162ad740b030031d42185432e00c3bc0cfbfcbcb97c"
+    },
+    {
+      "file": "index.js",
+      "sha256": "d43129b6f4ea6a193dd2d8a23353071833910ebff11c903ad98bb0476287c555"
+    },
+    {
+      "file": "iniciar-agendado.ps1",
+      "sha256": "0624ba3a21d656eca09779a76b2b865ea387803fa7e1a6262247567cbc811d9d"
+    },
+    {
+      "file": "lib/configSecrets.js",
+      "sha256": "4143a79ed619559d8690ac0084738f73735c4e395e57afd261d388b2a4ded471"
+    },
+    {
+      "file": "lib/coordinates.js",
+      "sha256": "72055e27e2d79a9180a6f2c48d7730ee93a6d87d102124e0547df861b4ec7b68"
+    },
+    {
+      "file": "lib/state.js",
+      "sha256": "7c77b1b6e424a76bfcdf7ff66ca2b52e031191cd1f3847515006d241a2284450"
+    },
+    {
+      "file": "lib/utils.js",
+      "sha256": "84076b0cd5456dee0ef69f970cadabd2d51be9d8e6d8714f6992836be52956ba"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "b50d05590794c4bac444cf1ee6d294fd89d572f9e6efcdab7f35342cc0645347"
+    },
+    {
+      "file": "package.json",
+      "sha256": "e7c690e9894b6a605894c2ac7d20959800ffb9473143de3f2a57e947c7dfec13"
+    },
+    {
+      "file": "parsers/brkParser.js",
+      "sha256": "5bd8ddd97930cb2c19dc4f410eafc71f47d05d5b3051f9adb0296811bed46ac0"
+    },
+    {
+      "file": "services/brkFallback.js",
+      "sha256": "3d04ea89305229f140c9eb6d2ab8ff6cd9c350aa379dd75924579e64b3bf5e86"
+    },
+    {
+      "file": "services/checklist.js",
+      "sha256": "610f12237431bbd06de900a55578a3a264f87b07b6783b57e82fbd949d8feffe"
+    },
+    {
+      "file": "services/cycle.js",
+      "sha256": "e5e3df5a994a4096473ea90bdc589d7ffca3debe60cf23eca7dd7f018f918873"
+    },
+    {
+      "file": "services/evidence.js",
+      "sha256": "c95f121b96eefd8e5445965eb3f2b24de6806170f30b8a60722d2838ba1a553b"
+    },
+    {
+      "file": "services/fiscalAlerts.js",
+      "sha256": "3b0a7ae3660d1a70bf9d9063be71fbda759ade6b5c273d2ef751d4dfbce48b52"
+    },
+    {
+      "file": "services/handoffDraft.js",
+      "sha256": "446f566c5f2a76f91384a09debaa789b092b330842b8e53dfa8e3a2da15f0507"
+    },
+    {
+      "file": "services/manualPositions.js",
+      "sha256": "48672754661e8f9dba4145023a6067243b05b4cf7ace84c5fd281c24bb0bbb54"
+    },
+    {
+      "file": "services/manualReportMonitor.js",
+      "sha256": "63bab20380b60a2a83b6584d9084ce73b120abd4396790c76d0e77fdabd25702"
+    },
+    {
+      "file": "services/maps.js",
+      "sha256": "03bcd20b9b3fe1ab73fb44e050330cb4e9af38ec8cf7e208c536eadc852adeb1"
+    },
+    {
+      "file": "services/meli.js",
+      "sha256": "ed6e58d222d226032dbf7a33503f6538e1c4f50a0e638feebacfd64e90c31170"
+    },
+    {
+      "file": "services/petlove.js",
+      "sha256": "d897532b1e49551600ee2f96f373de69d78978076316d06b47447a1d17e5183e"
+    },
+    {
+      "file": "services/reportBuilder.js",
+      "sha256": "ac3503a27df0b475415825e96a434b7f00f66beccf54d24991bf10ae2b827ed3"
+    },
+    {
+      "file": "services/robotPoll.js",
+      "sha256": "3c2eebbff2a70f4fb2192e61400cae90e6c153efa9b1c8c80bef383e6fc76f16"
+    },
+    {
+      "file": "services/shadowMedia.js",
+      "sha256": "22d5c837a750e55a05c8d01a726728a11ce6167b744949ab70af9c5087a9e01d"
+    },
+    {
+      "file": "services/shadowMonitor.js",
+      "sha256": "59b75114f859e88fdf8525fb0757efe1b951d4d0981c8c2041ee0d710546dddb"
+    },
+    {
+      "file": "services/shadowReview.js",
+      "sha256": "0a1e50fa36d33f4c7fd040dfb414495f9f0a6b8069f5d98ae44665e2a4705e4c"
+    },
+    {
+      "file": "services/sheets.js",
+      "sha256": "5c8e0c7d51a3bb3fa11d6998e0dd3421a398cc8ab0bb69dcfb0876c4f5e5b29a"
+    },
+    {
+      "file": "services/tracking.js",
+      "sha256": "5c81d7506be9a57a2670a072912d55ec4e1a42d91e814ea618a66e1cb6d67ff5"
+    },
+    {
+      "file": "services/whatsapp.js",
+      "sha256": "4da0ebd2c89e1703004edb17a2b9a4b3efc5429b2101cfc8d038d485b40d7b6b"
+    },
+    {
+      "file": "tests/diagnostico-checklist-obs.js",
+      "sha256": "17fb9d10b55508baab689c930fd4a5c4139d81f33792c737382c18fa0137cefd"
+    },
+    {
+      "file": "tests/fixture-tracking.html",
+      "sha256": "c0bedc0c4b177e13218506535b6d7fccef55c2dd0cc37a3f25556969954f0dac"
+    },
+    {
+      "file": "tests/imprimir-postits.js",
+      "sha256": "6a94dd66fb245b3ec4a35545df64ec16d9ef0ee69661687edaaaabce6b8c04da"
+    },
+    {
+      "file": "tests/teste-ajustes-197.js",
+      "sha256": "47b5c16cbad66f4f47f5477a3bc640dd51affb4095f4a77b4515891f2e94180d"
+    },
+    {
+      "file": "tests/teste-backend-revisao.js",
+      "sha256": "8d9920372a81bacf413c2b68aaa7b63034ae1c1ae6425de67c858e0cb2ec512a"
+    },
+    {
+      "file": "tests/teste-botao-midia-20261022.js",
+      "sha256": "81d9c2e9ecd51f568fb633888aaf1d9d07a13cf07fcfad63b28712b259038961"
+    },
+    {
+      "file": "tests/teste-brk-apos-429.js",
+      "sha256": "c5b4dbdf3865d8d7ddc937fd24878047e39c68460dcdd8c2ddb120559fdcae42"
+    },
+    {
+      "file": "tests/teste-checklist-obs.js",
+      "sha256": "8d6d122af576ca6de4c9c8fb4b976f4efecf294339f73569806598d46f22b595"
+    },
+    {
+      "file": "tests/teste-ciclo-seco.js",
+      "sha256": "05b426c5a1f6c89f8f580bd62d1354b0409b919df2d5e7ede417238d2d746493"
+    },
+    {
+      "file": "tests/teste-estabilidade.js",
+      "sha256": "b61abf1f45fc9861286e4e561744b1c58a162e4fd592357ba9b0e18ab2e584e1"
+    },
+    {
+      "file": "tests/teste-fallback.js",
+      "sha256": "778b522c57f0c9c361d4385656a3f7105edeb620d6f6bf0928e376e4e836f3e4"
+    },
+    {
+      "file": "tests/teste-fiscal.js",
+      "sha256": "4ba5d9234908751cc78a6773fcf9b9fa3894a7b715a583fe9dd5ec5d07854d18"
+    },
+    {
+      "file": "tests/teste-frontend-revisao.js",
+      "sha256": "dcf4cf715a6bf4fc9652ce0b3542734e5eccc007a3a2cbac54a5b718c4bfeccf"
+    },
+    {
+      "file": "tests/teste-frotas-nova-placa.js",
+      "sha256": "d5497aeacfde784e72144ce5015f3ceb0fdd72cfb43e7e0bb5d5935cfb2e1b62"
+    },
+    {
+      "file": "tests/teste-handoff.js",
+      "sha256": "cc5cb7ff96c35413bc79d29701ed62b09c31a114526c8b33b6c27df13d68f92a"
+    },
+    {
+      "file": "tests/teste-limite-evidencia.js",
+      "sha256": "3513927d1311a27205a04ab7751c04b179304ef9924d335c54da7fefa621ab65"
+    },
+    {
+      "file": "tests/teste-live-seco.js",
+      "sha256": "94b385a526ecf50f873ace3c9df335ac219e667956303e9ae6eb8d35b425036e"
+    },
+    {
+      "file": "tests/teste-logica.js",
+      "sha256": "e5c255a809b6b0665d7ca2d91871ba4c7836af6d32e513a7789f9615149719e2"
+    },
+    {
+      "file": "tests/teste-manual-report.js",
+      "sha256": "4dfb6c1aeaf005eed4f1c9da0b8f268940e8d568cd4cccd36282f0988dae5ea0"
+    },
+    {
+      "file": "tests/teste-programacao-lacunas.js",
+      "sha256": "8f7078ef11fdf74c08485c5c36118b7fa2220681baee17216cac4c9e8f5b506c"
+    },
+    {
+      "file": "tests/teste-rgu9b29-completo.js",
+      "sha256": "dd65ebf6766dde8c58fe60bc7ab116f02a207ad427a7e42b7dc8487ce5976198"
+    },
+    {
+      "file": "tests/teste-robot-revisao-integracao.js",
+      "sha256": "b16e0635dc54515a75a429827b794ffcb0cdf7e220c5821a2208c2fca9353d5f"
+    },
+    {
+      "file": "tests/teste-robot-revisao.js",
+      "sha256": "56462e65fc761380dd03acc4ffe29a10f3c7e415219a1a0cbe5fb42ffbd21e8d"
+    },
+    {
+      "file": "tests/teste-root-revisao-meli.js",
+      "sha256": "5816353d028fae06389910c94612967aac79580f33b74d6af456ba8fb4fa2a45"
+    },
+    {
+      "file": "tests/teste-root-revisao.js",
+      "sha256": "72e5268ef28a5b9919222ba4f3bf8563de9d01dad17fb6159c3f83302589e128"
+    },
+    {
+      "file": "tests/teste-saida-report.js",
+      "sha256": "9d202888e1a6325b2da018b05a9bae543c3fca5b42c6d21e8a3866f5a1329b42"
+    },
+    {
+      "file": "tests/teste-shadow-media.js",
+      "sha256": "e0125dc829aec7680f1fc723117cdcdf11175edf8f58f06e926039a98c790c34"
+    },
+    {
+      "file": "tests/teste-shadow-review.js",
+      "sha256": "33a63a7d88d7c8908e60ac4fe608099267b143853262076a0440eccdf5293ee3"
+    },
+    {
+      "file": "tests/teste-shadow.js",
+      "sha256": "73db5b94f4bfb5407f2e44319457fcfc1fcb6855918abd2f9064cc3bb09bf73d"
+    },
+    {
+      "file": "tests/teste-status-fim-turno.js",
+      "sha256": "96dbce04cf6cc2793dd6be5360f954dd948ed6875271b55a9542bf509585ba75"
+    },
+    {
+      "file": "tests/teste-tracking-429.js",
+      "sha256": "46af166948f74e946ba2857c0a67d56efadea0f6d26fbbb3585ff279487f6e92"
+    },
+    {
+      "file": "tests/teste-tracking-recovery.js",
+      "sha256": "7424fcbdf5053a95252ee34b868f109ffe41d9d2afdb31719c9ea83e6e56f676"
+    },
+    {
+      "file": "tests/teste-tracking-timeout.js",
+      "sha256": "ec29e835e8c63614e8a42cff66a328683081c482b2ce455cc658b176c99f5733"
+    },
+    {
+      "file": "tests/teste-transbordo-tipologia.js",
+      "sha256": "a43f1016953802c2b604349efc37b377889e3d45afba2317a647d4b964552069"
+    },
+    {
+      "file": "tools/backtest-shadow.js",
+      "sha256": "c42ea61104efad4ee4b209fc4e97640ecc6495eb6dd01428070de91d44bfd27f"
+    },
+    {
+      "file": "tools/checklist-23h.js",
+      "sha256": "64250e24dbb0982d7edfcbe772799972fb0ae3df24cbc75c079cdbb1983df835"
+    },
+    {
+      "file": "tools/diagnosticar-foto-sombra.js",
+      "sha256": "19cc515143795be38ad09688f866ba6db7cf97ff624c983b1651aaf7717a558d"
+    },
+    {
+      "file": "tools/diagnosticar-shadow.js",
+      "sha256": "9280a64b798d98fee6013419f054d04050a351f5a3f1e02a0ee77ffacc82d9ae"
+    },
+    {
+      "file": "tools/diagnosticar-tracking.js",
+      "sha256": "9b3e2775973d8466c8f29624c74395cc74cb2e65915bd23f88a0e5cf72b4b206"
+    },
+    {
+      "file": "tools/gerar-rascunho-checklist.js",
+      "sha256": "81f3777c69f099dcec167bcdd7c4b16bb721c2b7b2e2bf4a9f531d2962fe9065"
+    },
+    {
+      "file": "tools/informar-posicao.js",
+      "sha256": "3dc0b8d742addde1877c08bb06d77c311f38392498950772c740591e154e5891"
+    },
+    {
+      "file": "tools/preparar-entrega.js",
+      "sha256": "70a772f6fa2f884ba4ad78719c8f9ccb16df4240044a993c6267ddee4f15f76b"
+    },
+    {
+      "file": "tools/resumir-desempenho.js",
+      "sha256": "1c7b9a08cd1fded73ad3ad6040a073955179db394c6a0ab65f2e1671fe1a3f62"
+    },
+    {
+      "file": "tools/run-local-tests.js",
+      "sha256": "a0d823e1bc78cd4d647cfa4c44d1e448f7144625920d85c667c7f7736fd8af0f"
+    }
+  ],
+  "reviewedAt": "2026-12-07T15:04:10.639Z",
+  "reviewScope": "Verificações de credenciais locais/padrões, exclusão de arquivos de execução, substituição de nomes/placas conhecidos e 27/27 testes locais. Não substitui homologação em nuvem."
+}

@@ -1,0 +1,5 @@
+{
+  "webApp": { "apiToken": "" },
+  "tracking": { "usuario": "", "senha": "" },
+  "openAI": { "apiKey": "" }
+}

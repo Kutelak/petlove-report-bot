@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{--bg:#0b0e14;--panel:#121722;--panel2:#171d29;--line:#273043;--text:#f4f7fb;--muted:#9aa5b6;--yellow:#ffe600;--blue:#2d3277;--red:#ef4444;--green:#22c55e;--shadow:0 18px 50px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#29220b 0,#0b0e14 32%,#080b10 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}
+    .app{min-height:100vh;display:grid;grid-template-columns:240px 1fr}aside{border-right:1px solid var(--line);background:rgba(10,13,19,.92);backdrop-filter:blur(14px);padding:24px 18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}.brandMark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--yellow),#ffcc00);color:var(--blue);display:grid;place-items:center;font-weight:950;box-shadow:0 8px 30px rgba(255,230,0,.14)}.brandTitle{font-weight:850;line-height:1.05}.brandSub{font-size:12px;color:var(--muted);margin-top:4px}.switcher{display:grid;grid-template-columns:1fr 1fr;background:#0d121a;border:1px solid var(--line);padding:4px;border-radius:12px;margin:0 0 18px;gap:4px}.switcher button,.switcher a{border:0;padding:8px 6px;border-radius:8px;background:transparent;color:var(--muted);font-weight:800;font-size:11px;cursor:pointer;text-decoration:none;text-align:center;display:block}.switcher button.active,.switcher a.active{background:var(--yellow);color:var(--blue)}.nav{display:grid;gap:8px}.nav button{width:100%;border:0;background:transparent;color:var(--muted);padding:12px 14px;border-radius:12px;text-align:left;cursor:pointer;font-weight:750}.nav button.active{background:var(--panel2);color:var(--text);box-shadow:inset 3px 0 var(--yellow)}.sideFoot{position:absolute;bottom:22px;left:18px;right:18px;color:var(--muted);font-size:11px;line-height:1.5}
+    main{padding:26px 30px 44px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.title h1{font-size:26px;margin:0 0 4px}.title p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:11px;font-weight:800;cursor:pointer}.btn:hover{border-color:#46526d}.btn.yellow{background:var(--yellow);border-color:var(--yellow);color:var(--blue)}
+    .fresh{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(18,23,34,.75);padding:8px 11px;border-radius:999px;color:var(--muted);font-size:11px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.dot.stale{background:#f59e0b}.dot.empty{background:#64748b}
+    .notice{border:1px solid rgba(255,230,0,.18);background:rgba(255,230,0,.055);color:#f8efad;padding:12px 14px;border-radius:14px;font-size:11px;line-height:1.5;margin-bottom:14px}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.stat{background:linear-gradient(180deg,rgba(23,29,41,.95),rgba(17,22,32,.95));border:1px solid var(--line);border-radius:16px;padding:15px}.stat .l{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.stat .v{font-size:25px;font-weight:900;margin-top:5px}.stat .h{font-size:10px;color:var(--muted);margin-top:3px}
+    .filters{display:grid;grid-template-columns:150px 150px minmax(220px,1.2fr) minmax(210px,1fr) 180px auto;gap:9px;align-items:end;padding:14px;background:rgba(18,23,34,.82);border:1px solid var(--line);border-radius:15px;margin-bottom:14px}.field{display:grid;gap:5px}.field label{font-size:10px;color:var(--muted);font-weight:750}.field input,.field select{width:100%;border:1px solid var(--line);background:#0f141d;color:var(--text);border-radius:10px;padding:9px 10px;outline:none}.field input:focus,.field select:focus{border-color:rgba(255,230,0,.48);box-shadow:0 0 0 3px rgba(255,230,0,.06)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.panel{background:rgba(18,23,34,.94);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.panelHead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panelHead h3{margin:0;font-size:14px}.hint{display:block;color:var(--muted);font-size:10px;margin-top:3px}.chart{height:300px}.rank{padding:8px 16px 16px}.rankRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid rgba(39,48,67,.55)}.rankRow:last-child{border-bottom:0}.rankLane{font-size:11px;font-weight:800}.rankCount{font-weight:900;color:#ffef75}.bar{height:4px;background:#0a0f16;border-radius:99px;margin-top:6px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),#ffbf00)}
+    .tableWrap{overflow:auto}.tbl{width:100%;border-collapse:collapse;min-width:1050px}.tbl th{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#121722}.tbl td{font-size:11px;padding:11px 10px;border-bottom:1px solid rgba(39,48,67,.56);vertical-align:middle}.tbl tr:hover{background:rgba(255,230,0,.025)}.rid{font-weight:900;color:#fff}.lane{font-weight:750}.chip{display:inline-flex;border:1px solid rgba(239,68,68,.2);background:rgba(239,68,68,.08);color:#fca5a5;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:850}.chip.first{border-color:rgba(245,158,11,.2);background:rgba(245,158,11,.08);color:#fde68a}.empty{padding:34px;text-align:center;color:var(--muted)}
+    @media(max-width:1100px){.filters{grid-template-columns:1fr 1fr 1fr}.grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr 1fr}}@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.sideFoot{display:none}main{padding:18px}.filters{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brandMark">M</div><div><div class="brandTitle">MERCADO LIVRE</div><div class="brandSub">Cancelamentos</div></div></div>
+    <div class="switcher"><a href="<?= petloveUrl ?>" target="_top">PetLove</a><button class="active">Mercado Livre</button></div>
+    <div class="nav"><button class="active">🚫 <span>Rotas canceladas</span></button></div>
+    <div class="sideFoot">Mesmo Web App da Torre Operacional.<br>Dados consolidados pela coleta diária.</div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div class="title"><h1>Cancelamentos Mercado Livre</h1><p>Histórico das rotas que passaram para status cancelado no portal operacional.</p></div>
+      <div class="actions"><div id="freshness" class="fresh"><i class="dot empty"></i><span>Aguardando primeira coleta</span></div><button class="btn" onclick="loadMeli()">↻ Atualizar painel</button></div>
+    </div>
+    <div class="notice">A data de cancelamento exibida abaixo é a <b>primeira coleta em que o sistema detectou a rota como cancelada</b>. A fonte atual informa o status e o motivo, mas não expõe na tela um horário exato de alteração; por isso o painel não inventa esse horário.</div>
+    <div class="summary"><div class="stat"><div class="l">Cancelamentos no filtro</div><div id="sTotal" class="v">–</div><div class="h">episódios detectados</div></div><div class="stat"><div class="l">Detectados hoje</div><div id="sToday" class="v">–</div><div class="h">novos desde a coleta anterior</div></div><div class="stat"><div class="l">Rotas distintas</div><div id="sLanes" class="v">–</div><div class="h">origem → destino</div></div></div>
+    <div class="filters">
+      <div class="field"><label>De</label><input id="from" type="date"></div>
+      <div class="field"><label>Até</label><input id="to" type="date"></div>
+      <div class="field"><label>Buscar</label><input id="search" type="search" placeholder="Route ID, rota, motivo…"></div>
+      <div class="field"><label>Rota</label><select id="lane"><option value="">Todas</option></select></div>
+      <div class="field"><label>Período baseado em</label><select id="groupMode"><option value="planned" selected>Data programada</option><option value="detected">Data de detecção</option></select></div>
+      <button class="btn yellow" onclick="loadMeli()">Aplicar</button>
+    </div>
+    <div class="grid">
+      <div class="panel"><div class="panelHead"><div><h3>Cancelamentos detectados por dia</h3><span class="hint">Primeira coleta em que a rota apareceu cancelada</span></div></div><div id="detectedChart" class="chart"></div></div>
+      <div class="panel"><div class="panelHead"><div><h3>Impacto por dia programado</h3><span class="hint">Em qual dia da programação estavam as rotas canceladas</span></div></div><div id="plannedChart" class="chart"></div></div>
+      <div class="panel"><div class="panelHead"><div><h3>Cancelamentos por dia da semana</h3><span class="hint">Baseado na data programada da rota</span></div></div><div id="weekdayChart" class="chart"></div></div>
+      <div class="panel"><div class="panelHead"><div><h3>Rotas com mais cancelamentos</h3><span class="hint">Agrupado por origem → destino</span></div></div><div id="laneRank" class="rank"></div></div>
+      <div class="panel"><div class="panelHead"><div><h3>Última coleta</h3><span class="hint">Snapshot recebido do sistema operacional</span></div></div><div id="runInfo" class="rank"></div></div>
+    </div>
+    <div class="panel"><div class="panelHead"><div><h3>Rotas canceladas</h3><span class="hint">A lista abaixo é o histórico persistente; uma rota continua aqui mesmo depois de sair da tela operacional.</span></div><span id="count" class="hint"></span></div><div id="tableWrap" class="tableWrap"></div><div id="meliPagination" class="panelHead" style="justify-content:center;flex-wrap:wrap"></div></div>
+  </main>
+</div>
+<script>
+
+  let chartsPromise=null;
+  let meliSeq=0,meliPending=null,meliPendingKey='';
+  function ensureCharts(){
+    if(window.google?.visualization)return Promise.resolve(true);
+    if(chartsPromise)return chartsPromise;
+    chartsPromise=new Promise(resolve=>{
+      let finished=false;const finish=ok=>{if(!finished){finished=true;clearTimeout(timeout);resolve(ok);}};
+      const timeout=setTimeout(()=>finish(false),12000);
+      const load=()=>{if(!window.google?.charts)return finish(false);try{google.charts.load('current',{packages:['corechart']});google.charts.setOnLoadCallback(()=>finish(!!google.visualization));}catch(_){finish(false);}};
+      if(window.google?.charts)load();else{const script=document.createElement('script');script.src='https://www.gstatic.com/charts/loader.js';script.async=true;script.onload=load;script.onerror=()=>finish(false);document.head.appendChild(script);}
+    }).then(ok=>{if(!ok)chartsPromise=null;return ok;});return chartsPromise;
+  }
+  async function renderCharts(){const snapshot=meliData;if(!snapshot)return;const ok=await ensureCharts();if(snapshot!==meliData)return;if(ok){drawBar('detectedChart',snapshot.detectedByDay);drawBar('plannedChart',snapshot.plannedByDay);drawWeekday(snapshot.weekdayPlanned);}else ['detectedChart','plannedChart','weekdayChart'].forEach(id=>document.getElementById(id).innerHTML='<div class="empty">Gráficos indisponíveis; os dados e a tabela continuam acessíveis.</div>');}
+  function brasilDateISO(date){const parts={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).forEach(p=>parts[p.type]=p.value);return parts.year+'-'+parts.month+'-'+parts.day;}
+  let meliData=null;
+  function gs(name,arg){return new Promise((resolve,reject)=>{const r=google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e&&e.message?e.message:e)));arg===undefined?r[name]():r[name](arg);});}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function switchApp(app){const u=new URL(location.href);if(app==='meli')u.searchParams.set('app','meli');else u.searchParams.delete('app');location.href=u.toString();}
+  function defaultDates(){const today=brasilDateISO(new Date()),from=new Date(today+'T12:00:00Z');from.setUTCDate(from.getUTCDate()-30);document.getElementById('from').value=from.toISOString().slice(0,10);document.getElementById('to').value=today;}
+  function payload(){return{from:document.getElementById('from').value,to:document.getElementById('to').value,search:document.getElementById('search').value.trim(),lane:document.getElementById('lane').value,groupMode:document.getElementById('groupMode').value};}
+  function chartDateLabel(s){if(!s||s==='Sem data')return s||'Sem data';const p=s.split('-');return p.length===3?`${p[2]}/${p[1]}`:s;}
+  function drawBar(id,rows){const el=document.getElementById(id);if(!rows||!rows.length){el.innerHTML='<div class="empty">Sem registros neste período.</div>';return;}const data=google.visualization.arrayToDataTable([['Dia','Cancelamentos'],...rows.map(x=>[chartDateLabel(x.date),x.count])]);const ch=new google.visualization.ColumnChart(el);ch.draw(data,{backgroundColor:'transparent',legend:{position:'none'},colors:['#ffe600'],chartArea:{left:48,top:22,right:18,bottom:44},hAxis:{textStyle:{color:'#9aa5b6',fontSize:10},slantedText:true,slantedTextAngle:45,gridlines:{color:'transparent'}},vAxis:{minValue:0,format:'0',textStyle:{color:'#9aa5b6'},gridlines:{color:'#273043'}},tooltip:{textStyle:{fontSize:11}}});}
+  function drawWeekday(rows){const el=document.getElementById('weekdayChart');if(!rows||!rows.length){el.innerHTML='<div class="empty">Sem registros.</div>';return;}const data=google.visualization.arrayToDataTable([['Dia','Cancelamentos'],...rows.map(x=>[x.day,x.count])]);new google.visualization.ColumnChart(el).draw(data,{backgroundColor:'transparent',legend:{position:'none'},colors:['#ffe600'],chartArea:{left:48,top:22,right:18,bottom:42},hAxis:{textStyle:{color:'#9aa5b6',fontSize:10},gridlines:{color:'transparent'}},vAxis:{minValue:0,format:'0',textStyle:{color:'#9aa5b6'},gridlines:{color:'#273043'}}});}
+  function renderRank(){const box=document.getElementById('laneRank'),rows=meliData.laneRanking||[];if(!rows.length){box.innerHTML='<div class="empty">Sem registros.</div>';return;}const max=Math.max(...rows.map(x=>x.count),1);box.innerHTML=rows.map(x=>`<div class="rankRow"><div><div class="rankLane">${esc(x.lane)}</div><div class="bar"><i style="width:${Math.round(x.count/max*100)}%"></i></div></div><div class="rankCount">${x.count}</div></div>`).join('');}
+  function renderRun(){const r=meliData.lastRun,box=document.getElementById('runInfo');if(!r){box.innerHTML='<div class="empty">Aguardando a primeira coleta automática.</div>';return;}box.innerHTML=`<div class="rankRow"><span>Recebida em</span><b>${esc(r.at)}</b></div><div class="rankRow"><span>Rotas lidas</span><b>${r.total}</b></div><div class="rankRow"><span>Canceladas no snapshot</span><b>${r.canceled}</b></div><div class="rankRow"><span>Novos cancelamentos</span><b>${r.newCanceled}</b></div>`;}
+  function renderFresh(){
+    const box=document.getElementById('freshness'),r=meliData.lastRun;
+    if(!r){box.innerHTML='<i class="dot empty"></i><span>Aguardando primeira coleta</span>';return;}
+    let stamp=Number(r.timestampMs)||Date.parse(r.atIso||'');
+    if(!Number.isFinite(stamp)){const match=String(r.at||'').match(/^(\d{2})\/(\d{2})\/(\d{4})[ ,T]+(\d{2}):(\d{2})(?::(\d{2}))?/);if(match)stamp=Date.parse(match[3]+'-'+match[2]+'-'+match[1]+'T'+match[4]+':'+match[5]+':'+(match[6]||'00')+'-03:00');}
+    const stale=r.stale===true||(Number.isFinite(stamp)&&Date.now()-stamp>26*60*60*1000);
+    box.innerHTML=`<i class="dot ${stale?'stale':Number.isFinite(stamp)?'':'empty'}"></i><span>Última coleta: ${esc(r.at)}${stale?' · coleta com mais de 26h':''}</span>`;
+  }
+  function fillLanes(){const sel=document.getElementById('lane'),cur=sel.value,vals=meliData.lanes||[];sel.innerHTML='<option value="">Todas</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(vals.includes(cur))sel.value=cur;}
+  function renderTable(){const rows=meliData.cancellations||[],box=document.getElementById('tableWrap');document.getElementById('count').textContent=`${meliData.pagination?.total??rows.length} cancelamento(s)`;if(!rows.length){box.innerHTML='<div class="empty">Nenhum cancelamento encontrado com os filtros atuais.</div>';return;}box.innerHTML=`<table class="tbl"><thead><tr><th>Detectado em</th><th>Programada</th><th>Route ID</th><th>Rota</th><th>Status anterior</th><th>Motivo</th><th>Perfil</th><th>Origem do registro</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.detected)}</b></td><td>${esc(r.planned||'—')}</td><td><span class="rid">${esc(r.routeId)}</span><div class="hint">${esc(r.code||'')}</div></td><td><span class="lane">${esc(r.lane||'—')}</span></td><td>${esc(r.previousStatus||'—')}</td><td>${esc(r.reason||'—')}</td><td>${esc(r.profile||'—')}</td><td>${r.firstCapture==='SIM'?'<span class="chip first">Já cancelada na 1ª coleta</span>':'<span class="chip">Mudou para cancelada</span>'}</td></tr>`).join('')}</tbody></table>`;}
+  function renderPagination(){const p=meliData.pagination,box=document.getElementById('meliPagination');if(!p||p.totalPages<=1){box.innerHTML='';return;}box.innerHTML=`<button class="btn" ${p.page<=1?'disabled':''} onclick="loadMeli(${p.page-1})">Anterior</button><span class="hint">Página ${p.page} de ${p.totalPages} · ${p.total} registro(s)</span><button class="btn" ${p.page>=p.totalPages?'disabled':''} onclick="loadMeli(${p.page+1})">Próxima</button>`;}
+  function loadMeli(page=1){
+    const params={...payload(),page:Math.max(1,Number(page)||1),pageSize:100},key=JSON.stringify(params);
+    if(meliPending&&meliPendingKey===key)return meliPending;
+    const seq=++meliSeq,started=Date.now();meliPendingKey=key;document.getElementById('count').textContent='Atualizando…';
+    const promise=gs('getMeliDashboardData',params).then(data=>{
+      if(seq!==meliSeq)return null;
+      if(!data||data.ok!==true)throw new Error('Resposta inválida');
+      meliData=data;document.getElementById('sTotal').textContent=data.summary.total||0;document.getElementById('sToday').textContent=data.summary.today||0;document.getElementById('sLanes').textContent=data.summary.lanes||0;
+      fillLanes();renderFresh();renderRun();renderRank();renderTable();renderPagination();void renderCharts();return data;
+    }).catch(error=>{if(seq===meliSeq){document.getElementById('count').textContent='Falha ao atualizar'+(meliData?'; exibindo consulta anterior':'');if(!meliData)document.getElementById('tableWrap').innerHTML=`<div class="empty">Falha ao carregar: ${esc(error.message)}</div>`;console.warn('Meli:',error.message);}return null;})
+      .finally(()=>{if(seq===meliSeq)meliPending=null;if(window.PETLOVE_DEBUG_PERF)console.info('[Meli] consulta',Date.now()-started,'ms');});
+    meliPending=promise;return promise;
+  }
+  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(meliData)void renderCharts();},180);});
+  defaultDates();document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')void loadMeli();});void loadMeli();
+</script>
+</body>
+</html>

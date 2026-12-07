@@ -1,0 +1,39 @@
+{
+  "name": "petlove-report-bot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Automação PetLove com Tracking, fallback BRK/manual, coleta MELI e deduplicação de evidências.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "test:logic": "node tests/teste-logica.js",
+    "test:whatsapp": "node index.js --teste-whatsapp",
+    "test:mention": "node index.js --teste-mencao",
+    "test:api": "node index.js --teste-api",
+    "test:cycle": "node index.js --teste-ciclo",
+    "test:stability": "node tests/teste-estabilidade.js",
+    "test:status": "node tests/teste-status-fim-turno.js",
+    "test:tracking": "node index.js --teste-tracking",
+    "test:meli": "node index.js --teste-meli",
+    "skip:evidence": "node index.js --skip-evidence",
+    "posicao": "node tools/informar-posicao.js",
+    "test:fallback": "node tests/teste-fallback.js",
+    "test:tracking-recovery": "node tests/teste-tracking-recovery.js",
+    "test:fiscal": "node tests/teste-fiscal.js",
+    "test:ajustes": "node tests/teste-ajustes-197.js",
+    "test:manual": "node tests/teste-manual-report.js",
+    "test": "node tools/run-local-tests.js",
+    "test:unit": "node tools/run-local-tests.js",
+    "test:live:whatsapp": "node index.js --teste-whatsapp",
+    "test:live:mention": "node index.js --teste-mencao",
+    "test:live:api": "node index.js --teste-api",
+    "test:live:cycle": "node index.js --teste-ciclo",
+    "test:live:tracking": "node index.js --teste-tracking",
+    "test:live:meli": "node index.js --teste-meli",
+    "perf": "node tools/resumir-desempenho.js"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0"
+  }
+}
